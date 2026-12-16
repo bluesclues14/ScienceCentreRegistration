@@ -1,0 +1,2878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Blueprints &amp; Discovery Lab — Sarawak Science Centre Educational Prototype</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Space Grotesk & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#050b21',
+              900: '#081132',
+              800: '#0f1e54',
+              700: '#172b75',
+            },
+            electric: {
+              500: '#415fff',
+              600: '#4d5aff',
+              700: '#3748e5',
+            },
+            cyanpulse: {
+              400: '#29d7f8',
+              500: '#0ec5e8',
+            }
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f7fe;
+      color: #0f172a;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .hero-gradient {
+      background: radial-gradient(circle at 82% 22%, rgba(41, 215, 248, 0.24), transparent 44%),
+                  radial-gradient(circle at 18% 85%, rgba(77, 90, 255, 0.35), transparent 50%),
+                  linear-gradient(135deg, #081132 0%, #10205c 55%, #183082 100%);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Disclaimer Banner -->
+  <div class="bg-navy-950 text-cyanpulse-400 text-xs py-2 px-4 text-center border-b border-white/10">
+    <span class="font-semibold uppercase tracking-wider">Educational Prototype:</span>
+    Independent classroom simulation — NOT connected with official SSCiEX admission, live payment providers, or operational databases.
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="bg-navy-900/95 backdrop-blur-md text-white sticky top-0 z-40 border-b border-white/10 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <!-- Brand -->
+        <button type="button" data-nav="discover" class="flex items-center gap-3 text-left group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyanpulse-400 to-electric-600 flex items-center justify-center shadow-md shadow-electric-600/30">
+            <svg class="w-6 h-6 text-navy-900" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3m9-9h-3M6 12H3m15.364-6.364l-2.121 2.121M8.757 15.243l-2.121 2.121m12.728 0l-2.121-2.121M8.757 8.757L6.636 6.636" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-display font-extrabold tracking-tight text-lg leading-none">
+              THE<span class="text-cyanpulse-400">BLUEPRINTS</span>
+            </div>
+            <div class="text-[10px] tracking-widest uppercase text-slate-300 mt-0.5">
+              SSCiEX-Inspired · Discovery Lab
+            </div>
+          </div>
+        </button>
+
+        <!-- Primary Navigation Tabs -->
+        <nav id="main-nav" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button type="button" data-nav="discover" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition">Discover</button>
+          <button type="button" data-nav="book" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition">Book &amp; Queue</button>
+          <button type="button" data-nav="explore" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition">Attractions &amp; Labs</button>
+          <button type="button" data-nav="profile" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition">Visitor &amp; OKU</button>
+          <button type="button" data-nav="staff" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition">Staff &amp; QR Check-In</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast / Alert Notification Banner (No alert() used) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-md w-full px-4 pointer-events-none"></div>
+
+  <!-- Main Content Shell -->
+  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Dynamic Views Rendered by JS -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-400 text-xs py-6 px-4 mt-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>
+        <span class="text-white font-semibold">Sarawak Science Centre — The Blueprints &amp; Discovery Lab</span> · Independent educational simulation — NOT official SSCiEX admission.
+      </div>
+      <div class="text-slate-400">
+        Powered by Client-Side OOP Domain Models (<code class="text-cyanpulse-400">VisitPolicy</code>, <code class="text-cyanpulse-400">Booking</code>, <code class="text-cyanpulse-400">Repository</code>, <code class="text-cyanpulse-400">Payment</code>)
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. CUSTOM EXCEPTION HIERARCHY (R8: ScienceCentreError & Subclasses)
+    // =========================================================================
+    class ScienceCentreError extends Error {
+      constructor(message) {
+        super(message);
+        this.name = this.constructor.name;
+      }
+    }
+    class BookingError extends ScienceCentreError {}
+    class ValidationError extends ScienceCentreError {}
+    class AccessDenied extends ScienceCentreError {}
+
+    // =========================================================================
+    // 2. VISIT POLICY (R2, R7: @staticmethod & @classmethod equivalents)
+    // =========================================================================
+    class VisitPolicy {
+      static DEFAULT_MAX_CONCURRENT = 200;
+      static DEFAULT_DURATION_MINUTES = 180;
+      static OPENING_TIME = "09:00";
+      static CLOSING_TIME = "16:30";
+
+      constructor(
+        maximumConcurrent = VisitPolicy.DEFAULT_MAX_CONCURRENT,
+        durationMinutes = VisitPolicy.DEFAULT_DURATION_MINUTES,
+        opens = VisitPolicy.OPENING_TIME,
+        closes = VisitPolicy.CLOSING_TIME
+      ) {
+        this._maximumConcurrent = 0;
+        this._durationMinutes = 0;
+        this.maximumConcurrent = maximumConcurrent;
+        this.durationMinutes = durationMinutes;
+        this.opens = opens;
+        this.closes = closes;
+      }
+
+      get maximumConcurrent() { return this._maximumConcurrent; }
+      set maximumConcurrent(val) {
+        if (!Number.isInteger(val) || val < 1 || val > 500) {
+          throw new ValidationError("Maximum concurrent capacity must be an integer between 1 and 500.");
+        }
+        this._maximumConcurrent = val;
+      }
+
+      get durationMinutes() { return this._durationMinutes; }
+      set durationMinutes(val) {
+        if (!Number.isInteger(val) || val < 30 || val > 480) {
+          throw new ValidationError("Visit duration must be between 30 and 480 minutes.");
+        }
+        this._durationMinutes = val;
+      }
+
+      // Equivalent to @staticmethod available_starts()
+      static availableStarts() {
+        const starts = [];
+        for (let h = 9; h < 14; h++) {
+          for (const m of [0, 30]) {
+            if (h < 13 || m === 0) {
+              starts.push(`${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`);
+            }
+          }
+        }
+        if (!starts.includes("13:30")) starts.push("13:30");
+        return starts;
+      }
+
+      // Equivalent to @classmethod validate(cls, day, start)
+      static validate(day, start) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(day || ''))) {
+          throw new ValidationError("Select a valid ISO visit date (YYYY-MM-DD).");
+        }
+        const [y, m, d] = day.split('-').map(Number);
+        const visitDateObj = new Date(y, m - 1, d);
+        if (
+          visitDateObj.getFullYear() !== y ||
+          visitDateObj.getMonth() !== m - 1 ||
+          visitDateObj.getDate() !== d
+        ) {
+          throw new ValidationError("Select a valid ISO visit date (YYYY-MM-DD).");
+        }
+
+        // Monday check (0 = Sunday, 1 = Monday in JS Date.getDay())
+        if (visitDateObj.getDay() === 1) {
+          throw new ValidationError("The science centre is closed to public visitors on Mondays.");
+        }
+
+        const now = new Date();
+        const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        if (visitDateObj < todayMidnight) {
+          throw new ValidationError("Select today or a future date.");
+        }
+
+        if (!this.availableStarts().includes(start)) {
+          throw new ValidationError("Select a valid 3-hour entry time between 09:00 and 13:30.");
+        }
+
+        const [sh, sm] = start.split(':').map(Number);
+        const startDt = new Date(y, m - 1, d, sh, sm, 0, 0);
+        const endDt = new Date(startDt.getTime() + this.DEFAULT_DURATION_MINUTES * 60000);
+        return [startDt, endDt];
+      }
+    }
+
+    // =========================================================================
+    // 3. VISITOR, OKU DISABILITY PROFILE, MEMBERSHIP & FEEDBACK (R1, R2, R3)
+    // =========================================================================
+    class DisabilityProfile {
+      static DEFAULT_SUPPORT_NOTE = "Standard accessibility assistance";
+
+      constructor(registrationNum, disabilityType, supportNeeds = "") {
+        this._registrationNum = "";
+        this._disabilityType = "";
+        this.registrationNum = registrationNum;
+        this.disabilityType = disabilityType;
+        this.supportNeeds = String(supportNeeds || "").trim() || DisabilityProfile.DEFAULT_SUPPORT_NOTE;
+      }
+
+      get registrationNum() { return this._registrationNum; }
+      set registrationNum(val) {
+        const cleaned = String(val || "").trim().toUpperCase();
+        if (cleaned.length < 4) {
+          throw new ValidationError("Please enter a valid OKU Card Number (at least 4 characters).");
+        }
+        this._registrationNum = cleaned;
+      }
+
+      get disabilityType() { return this._disabilityType; }
+      set disabilityType(val) {
+        const cleaned = String(val || "").trim();
+        if (!cleaned) {
+          throw new ValidationError("Disability type cannot be empty.");
+        }
+        this._disabilityType = cleaned;
+      }
+
+      toDict() {
+        return {
+          registrationNum: this._registrationNum,
+          disabilityType: this._disabilityType,
+          supportNeeds: this.supportNeeds
+        };
+      }
+    }
+
+    class Membership {
+      static DEFAULT_TERM_DAYS = 365;
+
+      constructor(memberId = null, expiryDate = null) {
+        this.memberId = memberId || `MEMS${Math.floor(1001 + Math.random() * 8999)}`;
+        if (expiryDate instanceof Date) {
+          this.expiryDate = expiryDate;
+        } else {
+          const d = new Date();
+          d.setDate(d.getDate() + Membership.DEFAULT_TERM_DAYS);
+          this.expiryDate = d;
+        }
+      }
+
+      isActive() {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const exp = new Date(this.expiryDate);
+        exp.setHours(0, 0, 0, 0);
+        return today <= exp;
+      }
+
+      renewSubscription(days = Membership.DEFAULT_TERM_DAYS) {
+        if (!Number.isInteger(days) || days <= 0) {
+          throw new ValidationError("Renewal period must be greater than 0 days.");
+        }
+        const base = this.isActive() ? new Date(this.expiryDate) : new Date();
+        base.setDate(base.getDate() + days);
+        this.expiryDate = base;
+        return this.toDict();
+      }
+
+      toDict() {
+        return {
+          memberId: this.memberId,
+          expiryDate: formatISODate(this.expiryDate),
+          isActive: this.isActive()
+        };
+      }
+    }
+
+    class Feedback {
+      static MIN_RATING = 1;
+      static MAX_RATING = 5;
+
+      constructor(userId, rating, comment) {
+        if (!String(userId || "").trim()) {
+          throw new ValidationError("User ID is required for feedback.");
+        }
+        const cleanedComment = String(comment || "").trim();
+        if (!cleanedComment) {
+          throw new ValidationError("Feedback comment cannot be empty.");
+        }
+        this._rating = 0;
+        this.rating = Number(rating);
+        this.feedbackId = `FB${Math.floor(1001 + Math.random() * 8999)}`;
+        this.userId = String(userId).trim();
+        this.comment = cleanedComment;
+        this.submittedDate = formatISODate(new Date());
+      }
+
+      get rating() { return this._rating; }
+      set rating(val) {
+        if (!Number.isInteger(val) || val < Feedback.MIN_RATING || val > Feedback.MAX_RATING) {
+          throw new ValidationError("Rating must be an integer between 1 and 5.");
+        }
+        this._rating = val;
+      }
+
+      toDict() {
+        return {
+          feedbackId: this.feedbackId,
+          userId: this.userId,
+          rating: this._rating,
+          comment: this.comment,
+          submittedDate: this.submittedDate
+        };
+      }
+    }
+
+    class User {
+      static ID_PREFIX = "U";
+
+      constructor(name, phoneNum, email) {
+        const cleanedName = String(name || "").trim();
+        const cleanedPhone = String(phoneNum || "").trim();
+        const cleanedEmail = String(email || "").trim().toLowerCase();
+        if (!cleanedName || !cleanedPhone || !cleanedEmail.includes("@")) {
+          throw new ValidationError("Please provide a valid full name, phone number, and email.");
+        }
+        this.userId = `${User.ID_PREFIX}${Math.floor(1001 + Math.random() * 8999)}`;
+        this.name = cleanedName;
+        this.phoneNum = cleanedPhone;
+        this.email = cleanedEmail;
+        this.disabilityProfile = null;
+        this.membership = null;
+        this.feedbackHistory = [];
+      }
+
+      linkOkuProfile(registrationNum, disabilityType, supportNeeds = "") {
+        this.disabilityProfile = new DisabilityProfile(registrationNum, disabilityType, supportNeeds);
+        return this.disabilityProfile;
+      }
+
+      joinSsciexMembership() {
+        this.membership = new Membership();
+        return this.membership;
+      }
+
+      submitFeedback(rating, comment) {
+        const fb = new Feedback(this.userId, rating, comment);
+        this.feedbackHistory.push(fb);
+        return fb;
+      }
+
+      toDict() {
+        return {
+          userId: this.userId,
+          name: this.name,
+          phoneNum: this.phoneNum,
+          email: this.email,
+          disabilityProfile: this.disabilityProfile ? this.disabilityProfile.toDict() : null,
+          membership: this.membership ? this.membership.toDict() : null,
+          feedbackHistory: this.feedbackHistory.map(f => f.toDict())
+        };
+      }
+    }
+
+    // =========================================================================
+    // 4. BOOKING MODEL WITH VALIDATED PROPERTIES & STATE MACHINE (R3, R7)
+    // =========================================================================
+    const BookingStatus = Object.freeze({
+      PENDING: "PENDING",
+      CONFIRMED: "CONFIRMED",
+      CANCELLED: "CANCELLED",
+      TICKETS_ISSUED: "TICKETS_ISSUED"
+    });
+
+    const BookingChannel = Object.freeze({
+      ONLINE: "ONLINE",
+      COUNTER: "COUNTER"
+    });
+
+    class Booking {
+      static MAX_GROUP_SIZE = 50;
+      static DEFAULT_UNIT_PRICE = 50.0;
+
+      constructor(
+        bookingId,
+        bookingDate,
+        totalPax,
+        channel = BookingChannel.ONLINE,
+        unitPrice = Booking.DEFAULT_UNIT_PRICE,
+        quantity = null
+      ) {
+        if (!String(bookingId || "").trim()) {
+          throw new ValidationError("Booking ID cannot be empty.");
+        }
+        if (!(bookingDate instanceof Date) || Number.isNaN(bookingDate.getTime())) {
+          throw new ValidationError("Booking date must be a valid Date instance.");
+        }
+        if (!Object.values(BookingChannel).includes(channel)) {
+          throw new ValidationError("Channel must be a valid BookingChannel.");
+        }
+
+        this._bookingId = String(bookingId).trim();
+        this._bookingDate = bookingDate;
+        this._channel = channel;
+        this._status = null;
+
+        this._totalPax = 0;
+        this._quantity = 0;
+        this._unitPrice = 0;
+
+        this.totalPax = totalPax;
+        this.quantity = quantity !== null ? quantity : totalPax;
+        this.unitPrice = unitPrice;
+      }
+
+      get bookingId() { return this._bookingId; }
+      get bookingDate() { return this._bookingDate; }
+      get status() { return this._status; }
+      get channel() { return this._channel; }
+
+      get totalPax() { return this._totalPax; }
+      set totalPax(val) {
+        if (typeof val === "boolean" || !Number.isInteger(val) || val < 1 || val > Booking.MAX_GROUP_SIZE) {
+          throw new ValidationError(`Total pax must be an integer from 1 to ${Booking.MAX_GROUP_SIZE}.`);
+        }
+        this._totalPax = val;
+      }
+
+      get quantity() { return this._quantity; }
+      set quantity(val) {
+        if (typeof val === "boolean" || !Number.isInteger(val) || val < 1 || val > Booking.MAX_GROUP_SIZE) {
+          throw new ValidationError(`Quantity must be an integer from 1 to ${Booking.MAX_GROUP_SIZE}.`);
+        }
+        this._quantity = val;
+      }
+
+      get unitPrice() { return this._unitPrice; }
+      set unitPrice(val) {
+        if (typeof val === "boolean" || typeof val !== "number" || Number.isNaN(val) || val < 0) {
+          throw new ValidationError("Unit price must be a non-negative number.");
+        }
+        this._unitPrice = Math.round(val * 100) / 100;
+      }
+
+      get totalCharges() {
+        return this.calculateTotal();
+      }
+
+      static fromPolicy(bookingId, day, start, quantity, channel = BookingChannel.ONLINE, unitPrice = Booking.DEFAULT_UNIT_PRICE) {
+        const window = VisitPolicy.validate(day, start);
+        const booking = new Booking(bookingId, window[0], quantity, channel, unitPrice, quantity);
+        return [booking, window];
+      }
+
+      _statusLabel() {
+        return this._status !== null ? this._status : "NONE";
+      }
+
+      calculateTotal() {
+        return Math.round(this._quantity * this._unitPrice * 100) / 100;
+      }
+
+      createBooking() {
+        if (this._status !== null) {
+          throw new BookingError(`Booking cannot be created from state ${this._statusLabel()}.`);
+        }
+        this._status = BookingStatus.PENDING;
+        return this.toDict();
+      }
+
+      confirmBooking() {
+        if (this._status !== BookingStatus.PENDING) {
+          throw new BookingError(`Booking cannot be confirmed from state ${this._statusLabel()}.`);
+        }
+        this._status = BookingStatus.CONFIRMED;
+        return this.toDict();
+      }
+
+      cancelBooking() {
+        if (![BookingStatus.PENDING, BookingStatus.CONFIRMED].includes(this._status)) {
+          throw new BookingError(`Booking cannot be cancelled from state ${this._statusLabel()}.`);
+        }
+        this._status = BookingStatus.CANCELLED;
+        return this.toDict();
+      }
+
+      issueTickets() {
+        if (this._status !== BookingStatus.CONFIRMED) {
+          throw new BookingError(`Tickets can only be issued for confirmed bookings from state ${this._statusLabel()}.`);
+        }
+        this._status = BookingStatus.TICKETS_ISSUED;
+        return this.toDict();
+      }
+
+      toDict() {
+        return {
+          bookingId: this._bookingId,
+          bookingDate: formatISODate(this._bookingDate),
+          totalPax: this._totalPax,
+          quantity: this._quantity,
+          unitPrice: this._unitPrice,
+          totalCharges: this.totalCharges,
+          channel: this._channel,
+          status: this._statusLabel()
+        };
+      }
+    }
+
+    // =========================================================================
+    // 5. LABS, MAIN ATTRACTIONS, EVENTS & TIMESLOTS (R1, R2, R3)
+    // =========================================================================
+    class Lab {
+      static MAX_ALLOWED_CAPACITY = 200;
+
+      constructor(labId, labName, maxCapacity) {
+        const cleanedId = String(labId || "").trim();
+        const cleanedName = String(labName || "").trim();
+        if (!cleanedId || !cleanedName) {
+          throw new ValidationError("Lab ID and lab name cannot be empty.");
+        }
+        this._labId = cleanedId;
+        this._labName = cleanedName;
+        this._maxCapacity = 1;
+        this.maxCapacity = maxCapacity;
+      }
+
+      get labId() { return this._labId; }
+      get labName() { return this._labName; }
+      get maxCapacity() { return this._maxCapacity; }
+      set maxCapacity(val) {
+        if (typeof val === "boolean" || !Number.isInteger(val) || val < 1 || val > Lab.MAX_ALLOWED_CAPACITY) {
+          throw new ValidationError(`Lab max_capacity must be between 1 and ${Lab.MAX_ALLOWED_CAPACITY}.`);
+        }
+        this._maxCapacity = val;
+      }
+
+      toDict() {
+        return {
+          labId: this._labId,
+          labName: this._labName,
+          maxCapacity: this._maxCapacity
+        };
+      }
+    }
+
+    class MainAttraction {
+      static DEFAULT_CAPACITY = 30;
+
+      constructor(attractionName, description, location, capacity = MainAttraction.DEFAULT_CAPACITY) {
+        if (!String(attractionName || "").trim() || !String(description || "").trim() || !String(location || "").trim()) {
+          throw new ValidationError("Attraction name, description, and location are required.");
+        }
+        if (!Number.isInteger(capacity) || capacity <= 0) {
+          throw new ValidationError("Attraction capacity must be greater than 0.");
+        }
+        this.attractionName = String(attractionName).trim();
+        this.description = String(description).trim();
+        this.location = String(location).trim();
+        this.capacity = capacity;
+      }
+
+      getAttractionDetails() {
+        return `Attraction: ${this.attractionName} | Location: ${this.location} | Capacity: ${this.capacity} | Description: ${this.description}`;
+      }
+
+      toDict() {
+        return {
+          attractionName: this.attractionName,
+          description: this.description,
+          location: this.location,
+          capacity: this.capacity
+        };
+      }
+    }
+
+    const MAIN_ATTRACTIONS = [
+      new MainAttraction("Hydroelectric Mini-Dam", "Energy transformation: How moving water can rotate a turbine and generate electricity.", "Level One", 200),
+      new MainAttraction("Dinosaur Discovery", "Palaeontology & evolution: Discover how fossils and models help scientists interpret prehistoric life.", "Ground floor", 30),
+      new MainAttraction("Forces & Elasticity", "Motion and springs: Change an applied force in a digital spring simulator.", "Level One", 40),
+      new MainAttraction("Water Vortex", "Fluid dynamics: Watch how rotating flows form a vortex.", "Ground floor", 50),
+      new MainAttraction("Mirror Maze", "Reflection & optics: Predict where light rays travel when reflected.", "Ground/Level 1", 10),
+      new MainAttraction("Colour Spinner", "Colour perception: Investigate how a rapidly rotating wheel can blend colours visually.", "Level One", 30),
+      new MainAttraction("Geopark & Earth", "Earth science: Explore the geology of the Sarawak Delta Geopark.", "Ground floor", 40),
+      new MainAttraction("Borneo Biodiversity", "Environmental science: Understand relationships between species and habitats.", "Ground floor", 200),
+      new MainAttraction("Sound Waves", "Frequency & vibrations: Change a sine wave frequency in a safe on-screen experiment.", "Level One", 20)
+    ];
+
+    class Event {
+      static ALLOWED_EVENT_IDS = ["1", "2", "3"];
+
+      constructor(eventId, eventName, description, location) {
+        const normalizedId = String(eventId ?? "").trim();
+        if (!Event.ALLOWED_EVENT_IDS.includes(normalizedId)) {
+          throw new ValidationError("event_id must be 1, 2, or 3.");
+        }
+        const cleanedName = String(eventName || "").trim();
+        const cleanedDesc = String(description || "").trim();
+        const cleanedLoc = String(location || "").trim();
+        if (!cleanedName || !cleanedDesc || !cleanedLoc) {
+          throw new ValidationError("event_name, description, and location cannot be empty.");
+        }
+        this._eventId = normalizedId;
+        this._eventName = cleanedName;
+        this._description = cleanedDesc;
+        this._location = cleanedLoc;
+      }
+
+      get eventId() { return this._eventId; }
+      get eventName() { return this._eventName; }
+      get description() { return this._description; }
+      get location() { return this._location; }
+
+      getEventDetails() {
+        return `Event #${this._eventId}: ${this._eventName} | Location: ${this._location} | Description: ${this._description}`;
+      }
+
+      toDict() {
+        return {
+          eventId: this._eventId,
+          eventName: this._eventName,
+          description: this._description,
+          location: this._location
+        };
+      }
+    }
+
+    class TimeSlot {
+      static MAX_CAPACITY = 200;
+      static MAX_DURATION_MINUTES = 60;
+      static CLOSING_HOUR = 16;
+      static CLOSING_MINUTE = 30;
+
+      constructor(startTime, endTime, lab = null, attraction = null) {
+        if (!(startTime instanceof Date) || !(endTime instanceof Date) || Number.isNaN(startTime.getTime()) || Number.isNaN(endTime.getTime())) {
+          throw new ValidationError("Valid start and end Date objects are required.");
+        }
+        if (endTime <= startTime) {
+          throw new ValidationError("End time must be after start time.");
+        }
+        if (formatISODate(startTime) !== formatISODate(endTime)) {
+          throw new ValidationError("TimeSlot must start and end on the same day.");
+        }
+        if (startTime.getDay() === 1) {
+          throw new ValidationError("The science centre is closed to public visitors on Mondays.");
+        }
+        const durationMinutes = (endTime - startTime) / 60000;
+        if (durationMinutes > TimeSlot.MAX_DURATION_MINUTES) {
+          throw new ValidationError("Group slot duration cannot be more than 1 hour (60 minutes).");
+        }
+        const closingDt = new Date(
+          startTime.getFullYear(),
+          startTime.getMonth(),
+          startTime.getDate(),
+          TimeSlot.CLOSING_HOUR,
+          TimeSlot.CLOSING_MINUTE,
+          0,
+          0
+        );
+        if (endTime > closingDt) {
+          throw new ValidationError("TimeSlot cannot extend past 16:30.");
+        }
+        if ((lab === null) === (attraction === null)) {
+          throw new ValidationError("TimeSlot must be associated with either a lab or an attraction, but not both.");
+        }
+
+        const venueCapacity = lab !== null ? lab.maxCapacity : attraction.capacity;
+        const initialCapacity = Math.min(TimeSlot.MAX_CAPACITY, venueCapacity);
+
+        this._startTime = startTime;
+        this._endTime = endTime;
+        this._lab = lab;
+        this._attraction = attraction;
+        this._maxSlotCapacity = initialCapacity;
+        this._availableCapacity = initialCapacity;
+        this._groupAllocations = {};
+      }
+
+      get startTime() { return this._startTime; }
+      get endTime() { return this._endTime; }
+      get availableCapacity() { return this._availableCapacity; }
+      get maxSlotCapacity() { return this._maxSlotCapacity; }
+      get groupAllocations() { return { ...this._groupAllocations }; }
+
+      checkAvailability(pax) {
+        if (typeof pax === "boolean" || !Number.isInteger(pax) || pax <= 0) {
+          throw new ValidationError("Visitor count (pax) must be greater than 0.");
+        }
+        return pax <= this._availableCapacity;
+      }
+
+      assignGroup(groupId, pax) {
+        const cleanedGroup = String(groupId || "").trim();
+        if (!cleanedGroup) {
+          throw new ValidationError("group_id cannot be empty.");
+        }
+        if (!this.checkAvailability(pax)) {
+          return false;
+        }
+        this._groupAllocations[cleanedGroup] = (this._groupAllocations[cleanedGroup] || 0) + pax;
+        this._availableCapacity -= pax;
+        return true;
+      }
+
+      releaseGroup(groupId) {
+        const cleanedGroup = String(groupId || "").trim();
+        if (!(cleanedGroup in this._groupAllocations)) {
+          throw new BookingError(`Group '${cleanedGroup}' is not assigned to this time slot.`);
+        }
+        const released = this._groupAllocations[cleanedGroup];
+        delete this._groupAllocations[cleanedGroup];
+        this._availableCapacity = Math.min(this._maxSlotCapacity, this._availableCapacity + released);
+        return released;
+      }
+
+      groupSlotLabel(groupId) {
+        const cleanedGroup = String(groupId || "").trim();
+        if (!(cleanedGroup in this._groupAllocations)) {
+          throw new BookingError(`Group '${cleanedGroup}' is not assigned to this time slot.`);
+        }
+        const pax = this._groupAllocations[cleanedGroup];
+        return `${cleanedGroup} (${pax} pax): ${formatISODate(this._startTime)} ${formatHM(this._startTime)} - ${formatHM(this._endTime)}`;
+      }
+    }
+
+    // =========================================================================
+    // 6. TICKET, RECEIPT & MULTI-LEVEL PAYMENT HIERARCHY (R4, R5, R6)
+    // =========================================================================
+    class Ticket {
+      constructor(ticketId, ticketType, price) {
+        if (!String(ticketId || "").trim() || !String(ticketType || "").trim()) {
+          throw new ValidationError("Ticket ID and ticket type cannot be empty.");
+        }
+        this._ticketId = String(ticketId).trim();
+        this._ticketType = String(ticketType).trim();
+        this._price = 0;
+        this.price = price;
+      }
+
+      get ticketId() { return this._ticketId; }
+      get ticketType() { return this._ticketType; }
+      get price() { return this._price; }
+      set price(val) {
+        if (typeof val === "boolean" || typeof val !== "number" || Number.isNaN(val) || val < 0) {
+          throw new ValidationError("Ticket price cannot be negative.");
+        }
+        this._price = Math.round(val * 100) / 100;
+      }
+    }
+
+    class Receipt {
+      constructor(receiptId, paymentDate, amountPaid) {
+        if (!String(receiptId || "").trim()) {
+          throw new ValidationError("Receipt ID cannot be empty.");
+        }
+        if (typeof amountPaid !== "number" || amountPaid < 0) {
+          throw new ValidationError("Amount paid cannot be negative.");
+        }
+        this._receiptId = String(receiptId).trim();
+        this._paymentDate = paymentDate;
+        this._amountPaid = Math.round(amountPaid * 100) / 100;
+      }
+
+      get receiptId() { return this._receiptId; }
+      get paymentDate() { return this._paymentDate; }
+      get amountPaid() { return this._amountPaid; }
+    }
+
+    const PaymentStatus = Object.freeze({
+      PENDING: "PENDING",
+      COMPLETED: "COMPLETED",
+      FAILED: "FAILED"
+    });
+
+    // R4: Abstract Base Class (cannot be instantiated directly)
+    class Payment {
+      static CURRENCY_LABEL = "RM (Demo)";
+
+      constructor(paymentId, amount) {
+        if (new.target === Payment) {
+          throw new TypeError("Cannot instantiate abstract class Payment directly.");
+        }
+        if (!String(paymentId || "").trim()) {
+          throw new ValidationError("Payment ID cannot be empty.");
+        }
+        if (typeof amount !== "number" || Number.isNaN(amount) || amount <= 0) {
+          throw new ValidationError("Payment amount must be greater than 0.");
+        }
+        this._paymentId = String(paymentId).trim();
+        this._amount = Math.round(amount * 100) / 100;
+        this._paymentStatus = PaymentStatus.PENDING;
+      }
+
+      get paymentId() { return this._paymentId; }
+      get amount() { return this._amount; }
+      get paymentStatus() { return this._paymentStatus; }
+
+      makePayment() {
+        throw new Error("Abstract method makePayment() must be implemented by subclass.");
+      }
+
+      describeMethod() {
+        throw new Error("Abstract method describeMethod() must be implemented by subclass.");
+      }
+
+      summaryLine() {
+        return `${this.describeMethod()} | ID: ${this._paymentId} | Amount: RM ${this._amount.toFixed(2)} | Status: ${this._paymentStatus}`;
+      }
+
+      generateReceipt() {
+        if (this._paymentStatus !== PaymentStatus.COMPLETED) return null;
+        const receiptId = `RCP-${randomHex(4).toUpperCase()}`;
+        return new Receipt(receiptId, new Date(), this._amount);
+      }
+    }
+
+    // R5: Intermediate Abstract Class (Depth 1 under Payment)
+    class ElectronicPayment extends Payment {
+      constructor(paymentId, amount, referenceNum) {
+        super(paymentId, amount);
+        if (new.target === ElectronicPayment) {
+          throw new TypeError("Cannot instantiate abstract class ElectronicPayment directly.");
+        }
+        const cleanedRef = String(referenceNum || "").trim();
+        if (!cleanedRef) {
+          throw new ValidationError("Electronic reference number cannot be empty.");
+        }
+        this._referenceNum = cleanedRef;
+      }
+
+      get referenceNum() { return this._referenceNum; }
+    }
+
+    // R5: Concrete Subclass 1 (Depth 1 under Payment)
+    class CashPayment extends Payment {
+      constructor(paymentId, amount, cashReceived) {
+        super(paymentId, amount);
+        if (typeof cashReceived !== "number" || Number.isNaN(cashReceived) || cashReceived < 0) {
+          throw new ValidationError("Cash received cannot be negative.");
+        }
+        this._cashReceived = Math.round(cashReceived * 100) / 100;
+      }
+
+      get cashReceived() { return this._cashReceived; }
+
+      describeMethod() {
+        return `Counter Cash (Tendered RM ${this._cashReceived.toFixed(2)}) [Demo]`;
+      }
+
+      calculateChange() {
+        if (this._cashReceived < this._amount) return 0.0;
+        return Math.round((this._cashReceived - this._amount) * 100) / 100;
+      }
+
+      makePayment() {
+        if (this._cashReceived >= this._amount) {
+          this._paymentStatus = PaymentStatus.COMPLETED;
+          return true;
+        }
+        this._paymentStatus = PaymentStatus.FAILED;
+        return false;
+      }
+    }
+
+    // R5: Concrete Subclass 2 (Depth 2: Payment -> ElectronicPayment -> CardPayment)
+    class CardPayment extends ElectronicPayment {
+      constructor(paymentId, amount, referenceNum, maskedCardNum, cardType, approvalCode) {
+        super(paymentId, amount, referenceNum);
+        this._maskedCardNum = String(maskedCardNum || "").trim();
+        this._cardType = String(cardType || "").trim();
+        this._approvalCode = String(approvalCode || "").trim();
+      }
+
+      get maskedCardNum() { return this._maskedCardNum; }
+      get cardType() { return this._cardType; }
+      get approvalCode() { return this._approvalCode; }
+
+      describeMethod() {
+        return `Card (${this._cardType} ${this._maskedCardNum}, Ref ${this._referenceNum}) [Demo]`;
+      }
+
+      verifyCard() {
+        return Boolean(this._maskedCardNum && this._cardType && this._approvalCode);
+      }
+
+      makePayment() {
+        if (this._amount > 0 && this.verifyCard()) {
+          this._paymentStatus = PaymentStatus.COMPLETED;
+          return true;
+        }
+        this._paymentStatus = PaymentStatus.FAILED;
+        return false;
+      }
+    }
+
+    // R5: Concrete Subclass 3 (Depth 2: Payment -> ElectronicPayment -> QRPayment)
+    class QRPayment extends ElectronicPayment {
+      constructor(paymentId, amount, referenceNum, qrCode, transactionId) {
+        super(paymentId, amount, referenceNum);
+        this._qrCode = String(qrCode || "").trim();
+        this._transactionId = String(transactionId || "").trim();
+      }
+
+      get qrCode() { return this._qrCode; }
+      get transactionId() { return this._transactionId; }
+
+      describeMethod() {
+        return `QR Pass (${this._transactionId}, Ref ${this._referenceNum}) [Demo]`;
+      }
+
+      verifyQr() {
+        return Boolean(this._qrCode && this._referenceNum && this._transactionId);
+      }
+
+      makePayment() {
+        if (this._amount > 0 && this.verifyQr()) {
+          this._paymentStatus = PaymentStatus.COMPLETED;
+          return true;
+        }
+        this._paymentStatus = PaymentStatus.FAILED;
+        return false;
+      }
+    }
+
+    // R6: Polymorphic processing function over mixed Payment subclass objects
+    function processPayments(payments) {
+      return payments.map(payment => {
+        const succeeded = payment.makePayment();
+        const receipt = payment.generateReceipt();
+        const extra = payment instanceof CashPayment && succeeded
+          ? ` | Change: RM ${payment.calculateChange().toFixed(2)}`
+          : "";
+        return {
+          className: payment.constructor.name,
+          summary: payment.summaryLine() + extra,
+          succeeded,
+          receiptId: receipt ? receipt.receiptId : null
+        };
+      });
+    }
+
+    // =========================================================================
+    // 7. REPOSITORY (Mirroring storage.py Capacity, Tickets, QR & Audit Logic)
+    // =========================================================================
+    const ACTIVE_STATUSES = ['FREE_CONFIRMED', 'AWAITING_PRICING', 'AWAITING_PAYMENT', 'COUNTER_PENDING', 'PAID_DEMO', 'PAID_COUNTER'];
+    const PAID_STATUSES = ['FREE_CONFIRMED', 'PAID_DEMO', 'PAID_COUNTER'];
+
+    class Repository {
+      constructor() {
+        this.settings = {
+          max_capacity: 200,
+          guide_fee_sen: 1500, // RM 15.00 demo guide fee for 2027+
+          price_adult: 2000,   // RM 20.00 demo rate for 2027+
+          price_child: 1000,   // RM 10.00
+          price_senior: 1000,  // RM 10.00
+          price_student: 1200, // RM 12.00
+          price_standard: 1500 // RM 15.00
+        };
+        this.bookings = [];
+        this.tickets = [];
+        this.auditLog = [];
+        this._nextBookingId = 1;
+        this._nextTicketId = 1;
+      }
+
+      audit(actor, action, reference = null, detail = '') {
+        this.auditLog.unshift({
+          ts: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
+          actor: String(actor),
+          action,
+          reference,
+          detail: String(detail).slice(0, 300)
+        });
+      }
+
+      ticketRate(day, visitorType) {
+        if (day <= '2026-12-31') return 0;
+        const val = this.settings['price_' + visitorType];
+        return val !== '' && val !== null && val !== undefined ? Number(val) : null;
+      }
+
+      guideRate(tourType) {
+        if (tourType === 'self') return 0;
+        const val = this.settings.guide_fee_sen;
+        return val !== '' && val !== null && val !== undefined ? Number(val) : 0;
+      }
+
+      // Overlapping 3-hour window occupancy check (mirrors storage.py count_occupancy)
+      countOccupancy(day, start, end) {
+        return this.bookings
+          .filter(b =>
+            b.visit_date === day &&
+            ACTIVE_STATUSES.includes(b.status) &&
+            b.start_time < end &&
+            b.end_time > start
+          )
+          .reduce((sum, b) => sum + b.quantity, 0);
+      }
+
+      capacityForDate(day) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) {
+          throw new ValidationError('Choose a valid date.');
+        }
+        const [y, m, d] = day.split('-').map(Number);
+        const dateObj = new Date(y, m - 1, d);
+        const isMonday = dateObj.getDay() === 1;
+        const maxCap = Number(this.settings.max_capacity);
+
+        return VisitPolicy.availableStarts().map(start => {
+          if (isMonday) {
+            return { start, end: '—', reserved: 0, remaining: 0, closed: true };
+          }
+          const [sh, sm] = start.split(':').map(Number);
+          const endH = sh + 3;
+          const end = `${String(endH).padStart(2, '0')}:${String(sm).padStart(2, '0')}`;
+          const used = this.countOccupancy(day, start, end);
+          return {
+            start,
+            end,
+            reserved: used,
+            remaining: Math.max(0, maxCap - used),
+            closed: false
+          };
+        });
+      }
+
+      book(payload) {
+        const name = String(payload.name || '').trim();
+        const email = String(payload.email || '').trim();
+        const day = String(payload.date || '');
+        const slot = String(payload.start || '');
+        const tour = String(payload.tour || 'self');
+        const kind = String(payload.visitor_type || 'adult');
+
+        if (name.length < 2 || name.length > 90) {
+          throw new ValidationError('Enter the visitor or lead teacher name (2–90 characters).');
+        }
+        if (email && (!email.includes('@') || email.length > 160)) {
+          throw new ValidationError('Enter a valid email or leave it blank.');
+        }
+        if (!['adult', 'child', 'senior', 'student', 'standard'].includes(kind)) {
+          throw new ValidationError('Choose a valid visitor category.');
+        }
+        if (!['self', 'guided'].includes(tour)) {
+          throw new ValidationError('Choose an available tour programme.');
+        }
+
+        const qty = Number(payload.quantity);
+        if (!Number.isInteger(qty) || qty < 1 || qty > 50) {
+          throw new ValidationError('A booking must include 1–50 people.');
+        }
+
+        const [startDt, endDt] = VisitPolicy.validate(day, slot);
+        if (startDt < new Date()) {
+          throw new ValidationError('This arrival time has already passed.');
+        }
+
+        const end = formatHM(endDt);
+        const ref = `QS-${day.replace(/-/g, '')}-${randomHex(3).toUpperCase()}`;
+        const accessKey = `ak_${randomHex(12)}`;
+
+        const occupied = this.countOccupancy(day, slot, end);
+        const capacity = Number(this.settings.max_capacity);
+        if (occupied + qty > capacity) {
+          throw new BookingError(
+            `Capacity reached for this 3-hour visit. Available concurrent places: ${Math.max(0, capacity - occupied)} of ${capacity}. Choose another start time.`
+          );
+        }
+
+        // Instantiate OOP Booking domain model to verify invariants & state lifecycle
+        const oopBooking = new Booking(
+          ref,
+          startDt,
+          qty,
+          payload.pay_method === 'counter' ? BookingChannel.COUNTER : BookingChannel.ONLINE,
+          (this.ticketRate(day, kind) || 0) / 100,
+          qty
+        );
+        oopBooking.createBooking();
+
+        const per = this.ticketRate(day, kind);
+        const guideFee = this.guideRate(tour);
+        const total = per !== null ? qty * per + guideFee : null;
+
+        let status;
+        if (day <= '2026-12-31') {
+          status = 'FREE_CONFIRMED';
+          oopBooking.confirmBooking();
+          oopBooking.issueTickets();
+        } else if (per === null) {
+          status = 'AWAITING_PRICING';
+        } else if (payload.pay_method === 'counter') {
+          status = 'COUNTER_PENDING';
+        } else {
+          status = 'AWAITING_PAYMENT';
+        }
+
+        const guideStatus = tour === 'self' ? 'NOT_REQUIRED' : 'REQUESTED';
+        const bookingId = this._nextBookingId++;
+
+        const bookingRecord = {
+          id: bookingId,
+          reference: ref,
+          access_key: accessKey,
+          visitor_name: name,
+          email,
+          visitor_type: kind,
+          visit_date: day,
+          start_time: slot,
+          end_time: end,
+          quantity: qty,
+          tour_type: tour,
+          guide_status: guideStatus,
+          notes: String(payload.notes || '').slice(0, 300),
+          price_per_sen: per,
+          guide_price_sen: guideFee,
+          total_sen: total,
+          status,
+          oop_lifecycle_status: oopBooking.status,
+          payment_method: status === 'FREE_CONFIRMED' ? 'free' : String(payload.pay_method || 'online'),
+          created_at: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        };
+
+        this.bookings.unshift(bookingRecord);
+
+        for (let n = 1; n <= qty; n++) {
+          this.tickets.push({
+            id: this._nextTicketId++,
+            booking_id: bookingId,
+            serial: n,
+            secret: `QR-${ref}-${String(n).padStart(2, '0')}-${randomHex(4).toUpperCase()}`,
+            used_at: null,
+            checked_by: null
+          });
+        }
+
+        this.audit('visitor', 'BOOKED', ref, `${qty} guests, ${slot}–${end}, ${status}`);
+        return this.publicBooking(ref, accessKey);
+      }
+
+      publicBooking(ref, accessKey) {
+        const row = this.bookings.find(b => b.reference === ref && b.access_key === accessKey);
+        if (!row) {
+          throw new AccessDenied('Booking reference or private access key is incorrect.');
+        }
+        const bookingTickets = this.tickets
+          .filter(t => t.booking_id === row.id)
+          .sort((a, b) => a.serial - b.serial);
+
+        return {
+          ...row,
+          tickets: PAID_STATUSES.includes(row.status) ? bookingTickets : [],
+          payment_pending: !PAID_STATUSES.includes(row.status),
+          message: row.status === 'FREE_CONFIRMED'
+            ? 'Booking confirmed (free demo through 31 Dec 2026)'
+            : 'Please complete the demo payment or confirm at counter when applicable.'
+        };
+      }
+
+      payDemo(ref, key, confirm) {
+        if (confirm !== true) {
+          throw new BookingError('Please acknowledge that this is only a simulated transaction.');
+        }
+        const row = this.bookings.find(b => b.reference === ref && b.access_key === key);
+        if (!row) throw new AccessDenied('Invalid private booking details.');
+        if (row.status !== 'AWAITING_PAYMENT') {
+          throw new BookingError('Online demo payment is not available for this booking.');
+        }
+        row.status = 'PAID_DEMO';
+        row.oop_lifecycle_status = BookingStatus.TICKETS_ISSUED;
+        row.payment_method = 'online_demo';
+        this.audit('visitor', 'DEMO_PAYMENT', ref, 'No real payment processed');
+        return this.publicBooking(ref, key);
+      }
+
+      staffCheck(secret, redeem = false, ignoreWindowForDemo = true) {
+        const cleanedSecret = String(secret || '').trim();
+        const t = this.tickets.find(x => x.secret === cleanedSecret);
+        if (!t) {
+          throw new ValidationError('Invalid QR ticket. It was not found in this system.');
+        }
+        const b = this.bookings.find(x => x.id === t.booking_id);
+
+        let validity;
+        if (b.status === 'CANCELLED') {
+          validity = 'CANCELLED';
+        } else if (!PAID_STATUSES.includes(b.status)) {
+          validity = 'PAYMENT_REQUIRED';
+        } else if (t.used_at) {
+          validity = 'ALREADY_USED';
+        } else if (!ignoreWindowForDemo) {
+          const now = new Date();
+          const start = new Date(`${b.visit_date}T${b.start_time}:00`);
+          const end = new Date(`${b.visit_date}T${b.end_time}:00`);
+          if (now < start) validity = 'NOT_YET_VALID';
+          else if (now >= end) validity = 'EXPIRED';
+          else validity = 'VALID';
+        } else {
+          validity = 'VALID';
+        }
+
+        if (redeem && validity === 'VALID') {
+          t.used_at = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          t.checked_by = 'Staff_Demo';
+          validity = 'ADMITTED';
+        }
+
+        this.audit('staff_demo', redeem ? 'REDEEM' : 'VERIFY', b.reference, `Serial #${t.serial} -> ${validity}`);
+
+        return {
+          reference: b.reference,
+          visitor_name: b.visitor_name,
+          visit_date: b.visit_date,
+          start_time: b.start_time,
+          end_time: b.end_time,
+          quantity: b.quantity,
+          visitor_type: b.visitor_type,
+          serial: t.serial,
+          secret: t.secret,
+          payment_status: b.status,
+          tour_type: b.tour_type,
+          guide_status: b.guide_status,
+          total_sen: b.total_sen,
+          used_at: t.used_at,
+          validity,
+          can_redeem: validity === 'VALID'
+        };
+      }
+
+      counterConfirm(ref) {
+        const row = this.bookings.find(b => b.reference === ref);
+        if (!row) throw new ValidationError('Unknown booking.');
+        if (row.status !== 'COUNTER_PENDING') {
+          throw new BookingError('This booking does not await counter payment.');
+        }
+        row.status = 'PAID_COUNTER';
+        row.oop_lifecycle_status = BookingStatus.TICKETS_ISSUED;
+        row.payment_method = 'counter_demo';
+        this.audit('staff_demo', 'COUNTER_DEMO_CONFIRMED', ref, 'Simulated counter payment confirmed');
+        return row;
+      }
+
+      guideDecide(ref, approve) {
+        const row = this.bookings.find(b => b.reference === ref);
+        if (!row) throw new ValidationError('Unknown booking.');
+        if (row.guide_status === 'NOT_REQUIRED') {
+          throw new ValidationError('This booking has no guide request.');
+        }
+        const result = approve ? 'APPROVED_DEMO' : 'DECLINED_DEMO';
+        row.guide_status = result;
+        this.audit('staff_demo', 'GUIDE_' + result, ref, `Facilitator request ${result}`);
+        return row;
+      }
+
+      cancel(ref, key) {
+        const row = this.bookings.find(b => b.reference === ref && b.access_key === key);
+        if (!row) throw new AccessDenied('Invalid booking credentials.');
+        const bookingTickets = this.tickets.filter(t => t.booking_id === row.id);
+        if (bookingTickets.some(t => t.used_at !== null)) {
+          throw new BookingError('An admitted booking cannot be cancelled.');
+        }
+        row.status = 'CANCELLED';
+        row.oop_lifecycle_status = BookingStatus.CANCELLED;
+        this.audit('visitor', 'CANCELLED', ref, 'Reservation cancelled; capacity released');
+        return row;
+      }
+    }
+
+    // =========================================================================
+    // 8. HELPERS & APPLICATION STATE
+    // =========================================================================
+    function formatISODate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatHM(d) {
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    }
+
+    function randomHex(bytes) {
+      const arr = new Uint8Array(bytes);
+      crypto.getRandomValues(arr);
+      return Array.from(arr, b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function formatRM(sen) {
+      if (sen === null || sen === undefined) return 'TBA';
+      return `RM ${(Number(sen) / 100).toFixed(2)}`;
+    }
+
+    function getDefaultValidDate() {
+      const candidate = new Date();
+      // Ensure not Monday
+      if (candidate.getDay() === 1) {
+        candidate.setDate(candidate.getDate() + 1);
+      }
+      return formatISODate(candidate);
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-950 text-emerald-100 border-emerald-500/40',
+        error: 'bg-rose-950 text-rose-100 border-rose-500/40',
+        info: 'bg-navy-900 text-white border-cyanpulse-400/40'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto rounded-2xl border px-4 py-3 shadow-xl text-sm flex items-start justify-between gap-3 transition-all ${colors[type] || colors.info}`;
+      el.innerHTML = `
+        <div class="leading-snug">${escapeHTML(message)}</div>
+        <button type="button" class="text-xs opacity-70 hover:opacity-100 font-bold" onclick="this.parentElement.remove()">✕</button>
+      `;
+      container.appendChild(el);
+      setTimeout(() => {
+        if (el.parentElement) el.remove();
+      }, 5000);
+    }
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Initialize Singleton Repository & Demo Seed Data
+    const repo = new Repository();
+
+    const LABS = [
+      new Lab('LAB-01', 'Quantum Physics & Optics Lab', 30),
+      new Lab('LAB-02', 'Borneo Biodiversity & Ecology Lab', 40),
+      new Lab('LAB-03', 'Robotics & Renewable Energy Studio', 25)
+    ];
+
+    const EVENTS = [
+      new Event('1', 'Sarawak Delta Geopark Live Talk', 'Interactive geology showcase with rock specimens and 3D terrain mapping.', 'Ground Floor Auditorium'),
+      new Event('2', 'High-Voltage Van de Graaff Demo', 'Safe electrostatic demonstration exploring charge transfer and fields.', 'Level One Science Theatre'),
+      new Event('3', 'Junior Coding & Micro:bit Workshop', 'Hands-on sensor programming for school groups and families.', 'Innovation Lab 2')
+    ];
+
+    // Seed one initial booking so Staff Desk & Capacity Snapshot are immediately demonstrable
+    const defaultDate = getDefaultValidDate();
+    const initialBooking = repo.book({
+      name: 'Cikgu Aisyah (SMK Kuching)',
+      email: 'aisyah.demo@school.edu.my',
+      date: defaultDate,
+      start: '10:00',
+      visitor_type: 'student',
+      quantity: 12,
+      tour: 'guided',
+      pay_method: 'online',
+      notes: 'Form 4 Physics discovery visit'
+    });
+
+    // Seed a default User profile
+    const defaultUser = new User('Daniel Tan', '012-3456789', 'daniel.tan@example.com');
+    defaultUser.joinSsciexMembership();
+    defaultUser.submitFeedback(5, 'The Hydroelectric Mini-Dam and Water Vortex exhibits were super clear!');
+
+    const appState = {
+      page: 'discover',
+      bookForm: {
+        name: '',
+        email: '',
+        date: defaultDate,
+        start: '10:00',
+        visitor_type: 'adult',
+        quantity: 2,
+        tour: 'self',
+        pay_method: 'online',
+        notes: ''
+      },
+      activeBooking: initialBooking,
+      attractionFilter: 'All',
+      slotSimulator: {
+        targetType: 'lab',
+        targetIndex: 0,
+        day: defaultDate,
+        startHour: '10:00',
+        durationMins: 60,
+        activeSlot: null,
+        groupId: 'GRP-ALPHA',
+        pax: 8
+      },
+      currentUser: defaultUser,
+      staffQrInput: initialBooking.tickets[0]?.secret || '',
+      staffCheckResult: null,
+      ignoreTimeWindow: true
+    };
+
+    // Initialize default TimeSlot instance
+// ... existing code ... -->
+    // =========================================================================
+    // 9. RENDERING VIEWS
+    // =========================================================================
+    function updateNavStyles() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.nav === appState.page;
+        btn.className = isActive
+          ? 'nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-electric-600 text-white shadow-md'
+          : 'nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition text-slate-200 hover:bg-white/10';
+      });
+    }
+
+    function render() {
+      updateNavStyles();
+      const root = document.getElementById('app-root');
+      switch (appState.page) {
+        case 'discover':
+          root.innerHTML = renderDiscoverView();
+          break;
+        case 'book':
+          root.innerHTML = renderBookView();
+          break;
+        case 'explore':
+          root.innerHTML = renderExploreView();
+          break;
+        case 'profile':
+          root.innerHTML = renderProfileView();
+          break;
+        case 'staff':
+          root.innerHTML = renderStaffView();
+          break;
+        default:
+          appState.page = 'discover';
+          root.innerHTML = renderDiscoverView();
+          break;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 1: DISCOVER (HOME)
+    // -------------------------------------------------------------------------
+    function renderDiscoverView() {
+      return `
+        <div class="space-y-8">
+          <!-- Hero Section -->
+          <section class="hero-gradient text-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl relative overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7 space-y-5">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-cyanpulse-400 text-xs font-semibold tracking-wider uppercase">
+                  <span>✦ SSCiEX · Kuching · Interactive Science</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05]">
+                  Let's get closer to <span class="text-cyanpulse-400">curiosity.</span>
+                </h1>
+                <p class="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed">
+                  Explore Sarawak Science Centre exhibit concepts, simulate 3-hour overlapping queue capacity, manage visitor accessibility profiles, and issue per-visitor QR admission passes.
+                </p>
+
+                <div class="flex flex-wrap gap-3 pt-1">
+                  <button type="button" data-nav="book" class="px-5 py-3 rounded-2xl bg-white text-navy-900 font-semibold text-sm hover:bg-cyanpulse-400 transition shadow-lg">
+                    🎟 Book free admission
+                  </button>
+                  <button type="button" data-nav="explore" class="px-5 py-3 rounded-2xl bg-cyanpulse-400 text-navy-950 font-semibold text-sm hover:bg-cyanpulse-500 transition shadow-lg">
+                    🔬 Explore attractions
+                  </button>
+                  <button type="button" data-nav="staff" class="px-5 py-3 rounded-2xl bg-electric-600/80 border border-white/25 text-white font-semibold text-sm hover:bg-electric-500 transition">
+                    ✅ Staff QR Desk
+                  </button>
+                </div>
+
+                <!-- Highlight Badges -->
+                <div class="flex flex-wrap gap-2 pt-3">
+                  <span class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-cyanpulse-400">FREE through 31 Dec 2026</span>
+                  <span class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-white">200 simultaneous places · 3-hour visit rule</span>
+                  <span class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-200">Tue–Sun 09:00–16:30 (Closed Mondays)</span>
+                  <span class="glass-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-slate-200">Individual QR passes</span>
+                </div>
+              </div>
+
+              <!-- Interactive Live Metrics Card -->
+              <div class="lg:col-span-5">
+                <div class="bg-navy-950/75 backdrop-blur-md border border-white/15 rounded-3xl p-6 space-y-5 shadow-2xl">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-cyanpulse-400">Live Simulation Snapshot</span>
+                    <span class="px-2.5 py-1 rounded-full text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Active</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+                      <div class="text-2xl font-display font-bold text-white">${repo.bookings.filter(b => ACTIVE_STATUSES.includes(b.status)).length}</div>
+                      <div class="text-xs text-slate-300 mt-1">Active Reservations</div>
+                    </div>
+                    <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+                      <div class="text-2xl font-display font-bold text-cyanpulse-400">${repo.tickets.length}</div>
+                      <div class="text-xs text-slate-300 mt-1">Generated QR Passes</div>
+                    </div>
+                    <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+                      <div class="text-2xl font-display font-bold text-white">${MAIN_ATTRACTIONS.length}</div>
+                      <div class="text-xs text-slate-300 mt-1">Main Attractions</div>
+                    </div>
+                    <div class="bg-white/5 rounded-2xl p-4 border border-white/10">
+                      <div class="text-2xl font-display font-bold text-white">${LABS.length}</div>
+                      <div class="text-xs text-slate-300 mt-1">Discovery Labs</div>
+                    </div>
+                  </div>
+                  <div class="bg-electric-600/20 border border-electric-500/30 rounded-2xl p-4 text-xs text-slate-200 leading-relaxed">
+                    <strong class="text-white">How Overlapping 3-Hour Capacity Works:</strong> Every reservation occupies seats from <code class="text-cyanpulse-400">start_time</code> to <code class="text-cyanpulse-400">start_time + 3h</code>. Total concurrent visitors across overlapping windows cannot exceed <strong class="text-white">200</strong>.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Pricing & Schedule Banner -->
+          <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <div class="text-xs font-bold uppercase tracking-wider text-electric-600">Free Admission Period</div>
+              <div class="text-xl font-display font-bold text-navy-900 mt-1">Now – 31 Dec 2026</div>
+              <p class="text-xs text-slate-600 mt-1">Bookings on or before 2026-12-31 automatically receive <code class="bg-slate-100 px-1.5 py-0.5 rounded text-navy-900">FREE_CONFIRMED</code> status and immediate QR passes.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-600">From 1 Jan 2027 (Simulated Rates)</div>
+              <div class="text-xl font-display font-bold text-navy-900 mt-1">Demo Online / Counter Flows</div>
+              <p class="text-xs text-slate-600 mt-1">Dates from 2027-01-01 trigger <code class="bg-slate-100 px-1.5 py-0.5 rounded text-navy-900">AWAITING_PAYMENT</code> or <code class="bg-slate-100 px-1.5 py-0.5 rounded text-navy-900">COUNTER_PENDING</code> demo workflows.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-emerald-600">Operating Hours</div>
+                <div class="text-xl font-display font-bold text-navy-900 mt-1">Tue–Sun · 09:00–16:30</div>
+                <p class="text-xs text-slate-600 mt-1">Closed Mondays. Last 3-hour arrival window starts at 13:30.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Three Feature Cards -->
+          <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold text-electric-600 uppercase tracking-wider">01 / Queue Pass</span>
+                <h2 class="text-xl font-bold text-navy-900 mt-2">Reserve &amp; Generate QR</h2>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                  Validate dates via <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">VisitPolicy.validate()</code>, check overlapping 3-hour occupancy in <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">Repository.book()</code>, and issue per-visitor QR secrets.
+                </p>
+              </div>
+              <button type="button" data-nav="book" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-electric-600 text-white text-sm font-semibold hover:bg-electric-700 transition">
+                Start booking →
+              </button>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold text-cyanpulse-500 uppercase tracking-wider">02 / Discovery &amp; Labs</span>
+                <h2 class="text-xl font-bold text-navy-900 mt-2">9 Attractions &amp; TimeSlots</h2>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                  Browse all 9 Sarawak Science Centre exhibits and test 60-minute group allocations in <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">TimeSlot</code> for labs and attractions.
+                </p>
+              </div>
+              <button type="button" data-nav="explore" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-navy-900 text-white text-sm font-semibold hover:bg-navy-800 transition">
+                Explore exhibits →
+              </button>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">03 / Visitor &amp; Staff Desk</span>
+                <h2 class="text-xl font-bold text-navy-900 mt-2">Accessibility &amp; QR Check-In</h2>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                  Link OKU accessibility profiles, activate memberships, and verify or redeem individual visitor QR passes at the Staff Desk.
+                </p>
+              </div>
+              <button type="button" data-nav="profile" class="mt-6 w-full py-2.5 px-4 rounded-xl bg-indigo-50 text-electric-600 border border-electric-600/20 text-sm font-semibold hover:bg-indigo-100 transition">
+                Manage Visitor Profile →
+              </button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 2: BOOK & QUEUE (VisitPolicy, Booking, Repository Capacity & QR)
+    // -------------------------------------------------------------------------
+    function renderBookView() {
+      const f = appState.bookForm;
+      let slots = [];
+      let dateStatusError = null;
+      try {
+        slots = repo.capacityForDate(f.date);
+      } catch (err) {
+        dateStatusError = err.message;
+      }
+
+      const is2027Plus = f.date > '2026-12-31';
+      const perSen = repo.ticketRate(f.date, f.visitor_type);
+      const guideSen = repo.guideRate(f.tour);
+      const qtyNum = Number(f.quantity) || 1;
+      const totalSen = perSen !== null ? perSen * qtyNum + guideSen : null;
+
+      // Peak concurrent occupancy across the day
+      const validSlots = slots.filter(s => !s.closed);
+      const peakReserved = validSlots.length ? Math.max(...validSlots.map(s => s.reserved)) : 0;
+      const selectedSlotObj = validSlots.find(s => s.start === f.start);
+
+      return `
+        <div class="space-y-8">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-electric-600">Booking System / 200-People Concurrent Cap</div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-1">
+              Reserve your science <span class="text-electric-600">time capsule.</span>
+            </h1>
+            <p class="text-sm text-slate-600 mt-1">
+              Choose a date, a 3-hour arrival window, group size (1–50), and optional guided tour. Every reservation occupies space until its 3-hour visit ends.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left Column: Booking Form -->
+            <form id="booking-form" class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Lead Visitor or Teacher Name *</label>
+                  <input type="text" id="book-name" value="${escapeHTML(f.name)}" placeholder="e.g. Dr. Siti Aminah (2–90 chars)"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-electric-600" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Email (Optional)</label>
+                  <input type="email" id="book-email" value="${escapeHTML(f.email)}" placeholder="visitor@example.com"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-electric-600" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Visit Date * (Try a Monday to test ValidationError)</label>
+                  <input type="date" id="book-date" value="${escapeHTML(f.date)}"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-electric-600" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Visitor Category</label>
+                  <select id="book-kind" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-electric-600">
+                    <option value="adult" ${f.visitor_type === 'adult' ? 'selected' : ''}>Adult</option>
+                    <option value="child" ${f.visitor_type === 'child' ? 'selected' : ''}>Child</option>
+                    <option value="senior" ${f.visitor_type === 'senior' ? 'selected' : ''}>Senior</option>
+                    <option value="student" ${f.visitor_type === 'student' ? 'selected' : ''}>Student</option>
+                    <option value="standard" ${f.visitor_type === 'standard' ? 'selected' : ''}>Standard / Group</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Number of Visitors (1–50)</label>
+                  <input type="number" id="book-qty" min="1" max="50" value="${escapeHTML(f.quantity)}"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-electric-600" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tour / Facilitator Request</label>
+                  <select id="book-tour" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-electric-600">
+                    <option value="self" ${f.tour === 'self' ? 'selected' : ''}>Self-guided discovery</option>
+                    <option value="guided" ${f.tour === 'guided' ? 'selected' : ''}>Guided tour (Facilitator request)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- 3-Hour Entry Slot Selector -->
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label class="block text-xs font-semibold text-slate-700">Choose a 3-Hour Entry Window (09:00–13:30)</label>
+                  <span class="text-[11px] text-slate-500">Ends by 16:30 closing</span>
+                </div>
+
+                ${dateStatusError ? `
+                  <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium">
+                    ${escapeHTML(dateStatusError)}
+                  </div>
+                ` : slots[0]?.closed ? `
+                  <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-medium">
+                    <strong>Closed on Mondays:</strong> The science centre is closed to public visitors on Mondays. You can still click Submit below to verify <code class="bg-amber-100 px-1 rounded">VisitPolicy.validate()</code> raising a <code class="bg-amber-100 px-1 rounded">ValidationError</code>.
+                  </div>
+                ` : `
+                  <div class="grid grid-cols-2 sm:grid-cols-2 gap-2.5">
+                    ${slots.map(s => {
+                      const active = f.start === s.start;
+                      const low = s.remaining < 30;
+                      return `
+                        <button type="button" data-slot="${s.start}"
+                          class="slot-pick-btn text-left p-3 rounded-2xl border transition flex items-center justify-between ${
+                            active
+                              ? 'border-electric-600 bg-electric-500/10 ring-2 ring-electric-600/30'
+                              : 'border-slate-200 hover:border-electric-500 bg-slate-50/60'
+                          }">
+                          <div>
+                            <div class="font-display font-bold text-sm text-navy-900">${s.start}–${s.end}</div>
+                            <div class="text-[11px] text-slate-500">3-hour visit</div>
+                          </div>
+                          <div class="text-right">
+                            <div class="font-display font-bold text-sm ${low ? 'text-amber-600' : 'text-electric-600'}">${s.remaining}</div>
+                            <div class="text-[10px] text-slate-500">spaces left</div>
+                          </div>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                `}
+              </div>
+
+              ${is2027Plus ? `
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Simulated Payment Channel (2027+ Dates)</label>
+                  <div class="grid grid-cols-2 gap-3">
+                    <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 cursor-pointer text-xs font-medium">
+                      <input type="radio" name="pay_method" value="online" ${f.pay_method === 'online' ? 'checked' : ''} />
+                      <span>Online Demo (<code class="text-[11px]">AWAITING_PAYMENT</code>)</span>
+                    </label>
+                    <label class="flex items-center gap-2 p-3 rounded-xl border border-slate-200 cursor-pointer text-xs font-medium">
+                      <input type="radio" name="pay_method" value="counter" ${f.pay_method === 'counter' ? 'checked' : ''} />
+                      <span>Counter Demo (<code class="text-[11px]">COUNTER_PENDING</code>)</span>
+                    </label>
+                  </div>
+                </div>
+              ` : ''}
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Teacher / Learning Goals or Notes (Optional)</label>
+                <input type="text" id="book-notes" value="${escapeHTML(f.notes)}" placeholder="e.g. Year 6 energy and forces module"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-electric-600" />
+              </div>
+
+              <!-- Live Quote Box -->
+              <div class="rounded-2xl bg-sky-50 border border-sky-200/80 p-4 space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-bold text-navy-900">Admission Total: ${formatRM(totalSen)}</span>
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${is2027Plus ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+                    ${is2027Plus ? '2027+ Simulated Fee' : 'FREE through 31 Dec 2026'}
+                  </span>
+                </div>
+                <p class="text-xs text-slate-600">
+                  ${f.tour === 'guided' ? 'Includes guided tour request.' : 'Self-guided experience.'}
+                  Booking occupies <strong>${qtyNum}</strong> of <strong>${repo.settings.max_capacity}</strong> maximum simultaneous places for 3 hours.
+                </p>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-electric-600 hover:bg-electric-700 text-white font-semibold text-sm shadow-lg shadow-electric-600/25 transition">
+                Confirm my science visit ↗
+              </button>
+              <p class="text-[11px] text-center text-slate-500">
+                Booking is a local classroom simulation. No official visitor reservation or real payment is made.
+              </p>
+            </form>
+
+            <!-- Right Column: Live Capacity Snapshot + Active Pass / QR Tickets -->
+            <div class="lg:col-span-5 space-y-6">
+              <!-- Capacity Rules Card -->
+              <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <span class="inline-block px-3 py-1 rounded-full bg-pink-50 text-pink-700 text-[11px] font-bold uppercase tracking-wider">
+                  Live Capacity Simulation
+                </span>
+                <h2 class="text-2xl font-bold text-navy-900 leading-tight">
+                  One entrance.<br/>200 people maximum.
+                </h2>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  Unlike a simple per-slot counter, <code class="bg-slate-100 px-1 rounded">Repository.countOccupancy()</code> sums all three-hour visits that overlap (<code class="bg-slate-100 px-1 rounded">start_time &lt; end AND end_time &gt; start</code>).
+                </p>
+
+                <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-2.5">
+                  <div class="flex items-center justify-between text-xs font-semibold text-navy-900">
+                    <span>Selected Window (${escapeHTML(f.start)})</span>
+                    <span>${selectedSlotObj && !selectedSlotObj.closed ? `${selectedSlotObj.reserved} / ${repo.settings.max_capacity} occupied` : 'Closed / N/A'}</span>
+                  </div>
+                  <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="h-full bg-electric-600 rounded-full transition-all"
+                      style="width: ${selectedSlotObj && !selectedSlotObj.closed ? Math.min(100, (selectedSlotObj.reserved / repo.settings.max_capacity) * 100) : 0}%"></div>
+                  </div>
+                  <div class="text-[11px] text-slate-500">
+                    Peak concurrent occupancy across ${escapeHTML(f.date)}: <strong>${peakReserved}</strong> of ${repo.settings.max_capacity} seats.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Issued Pass / QR Wallet Card -->
+              ${appState.activeBooking ? renderActivePassCard(appState.activeBooking) : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderActivePassCard(b) {
+      const statusBadgeColors = {
+        FREE_CONFIRMED: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        PAID_DEMO: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        PAID_COUNTER: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+        AWAITING_PAYMENT: 'bg-amber-100 text-amber-800 border-amber-200',
+        COUNTER_PENDING: 'bg-amber-100 text-amber-800 border-amber-200',
+        CANCELLED: 'bg-rose-100 text-rose-800 border-rose-200'
+      };
+
+      return `
+        <div class="bg-navy-900 text-white rounded-3xl p-6 shadow-xl border border-white/10 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-cyanpulse-400 font-semibold">Latest Reservation Pass</div>
+              <div class="font-display font-extrabold text-xl mt-0.5">${escapeHTML(b.reference)}</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${statusBadgeColors[b.status] || 'bg-slate-100 text-slate-800'}">
+              ${escapeHTML(b.status)}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs bg-white/5 rounded-2xl p-3.5 border border-white/10">
+            <div><span class="text-slate-400">Visitor:</span> <strong class="block text-white truncate">${escapeHTML(b.visitor_name)}</strong></div>
+            <div><span class="text-slate-400">Date &amp; Window:</span> <strong class="block text-white">${escapeHTML(b.visit_date)} · ${escapeHTML(b.start_time)}–${escapeHTML(b.end_time)}</strong></div>
+            <div><span class="text-slate-400">Party Size:</span> <strong class="block text-white">${b.quantity} (${escapeHTML(b.visitor_type)})</strong></div>
+            <div><span class="text-slate-400">Guide Status:</span> <strong class="block text-cyanpulse-400">${escapeHTML(b.guide_status)}</strong></div>
+          </div>
+
+          ${b.status === 'AWAITING_PAYMENT' ? `
+            <div class="p-3.5 rounded-2xl bg-amber-500/15 border border-amber-400/30 space-y-2.5">
+              <div class="text-xs text-amber-200">
+                Payment required before QR passes are unlocked. Total: <strong>${formatRM(b.total_sen)}</strong>
+              </div>
+              <button type="button" id="btn-pay-demo" data-ref="${escapeHTML(b.reference)}" data-key="${escapeHTML(b.access_key)}"
+                class="w-full py-2 px-3 rounded-xl bg-amber-400 text-navy-950 font-bold text-xs hover:bg-amber-300 transition">
+                Acknowledge Simulation &amp; Pay Demo (${formatRM(b.total_sen)})
+              </button>
+            </div>
+          ` : ''}
+
+          ${b.status === 'COUNTER_PENDING' ? `
+            <div class="p-3.5 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-xs text-amber-200">
+              Awaiting counter confirmation. Switch to <strong>Staff &amp; QR Check-In</strong> tab to confirm counter payment.
+            </div>
+          ` : ''}
+
+          ${b.tickets && b.tickets.length > 0 ? `
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-semibold text-cyanpulse-400">Individual QR Admission Passes (${b.tickets.length})</span>
+                <span class="text-[11px] text-slate-400">Click to verify at Staff Desk</span>
+              </div>
+              <div class="max-h-56 overflow-y-auto space-y-2 pr-1">
+                ${b.tickets.map(t => `
+                  <div class="bg-white/5 border border-white/10 rounded-xl p-3 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <!-- Decorative SVG QR Matrix -->
+                      <div class="w-10 h-10 rounded-lg bg-white p-1 shrink-0 flex items-center justify-center">
+                        <svg viewBox="0 0 24 24" class="w-full h-full text-navy-950" fill="currentColor">
+                          <path d="M3 3h7v7H3V3zm2 2v3h3V5H5zm9-2h7v7h-7V3zm2 2v3h3V5h-3zM3 14h7v7H3v-7zm2 2v3h3v-3H5zm11-2h2v2h-2v-2zm3 0h2v4h-2v-4zm-5 3h2v4h-2v-4zm3 2h4v2h-4v-2z"/>
+                        </svg>
+                      </div>
+                      <div class="min-w-0">
+                        <div class="text-xs font-bold text-white">Guest #${t.serial} ${t.used_at ? '<span class="text-amber-400">(ADMITTED)</span>' : ''}</div>
+                        <div class="text-[11px] font-mono text-cyanpulse-400 truncate">${escapeHTML(t.secret)}</div>
+                      </div>
+                    </div>
+                    <button type="button" data-verify-secret="${escapeHTML(t.secret)}"
+                      class="verify-ticket-shortcut shrink-0 px-2.5 py-1.5 rounded-lg bg-electric-600 hover:bg-electric-500 text-white text-[11px] font-semibold transition">
+                      Scan QR →
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${b.status !== 'CANCELLED' ? `
+            <div class="pt-2 border-t border-white/10 flex justify-end">
+              <button type="button" id="btn-cancel-booking" data-ref="${escapeHTML(b.reference)}" data-key="${escapeHTML(b.access_key)}"
+                class="text-xs text-rose-300 hover:text-rose-200 underline">
+                Cancel Reservation
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 3: EXPLORE ATTRACTIONS, LABS & TIMESLOT SIMULATOR
+    // -------------------------------------------------------------------------
+    function renderExploreView() {
+      const sim = appState.slotSimulator;
+      const slot = sim.activeSlot;
+      const filteredAttractions = appState.attractionFilter === 'All'
+        ? MAIN_ATTRACTIONS
+        : MAIN_ATTRACTIONS.filter(a => a.location.toLowerCase().includes(appState.attractionFilter.toLowerCase()));
+
+      return `
+        <div class="space-y-10">
+          <!-- Header -->
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-electric-600">Phase 1 Galleries · MainAttraction &amp; Lab Models</div>
+              <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-1">
+                Explore <span class="text-electric-600">exhibits &amp; labs.</span>
+              </h1>
+              <p class="text-sm text-slate-600 mt-1">
+                All 9 <code class="bg-slate-200/70 px-1.5 py-0.5 rounded text-xs">MainAttraction</code> domain instances and 60-minute <code class="bg-slate-200/70 px-1.5 py-0.5 rounded text-xs">TimeSlot</code> group capacity simulator.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${['All', 'Ground', 'Level One'].map(loc => `
+                <button type="button" data-loc-filter="${loc}"
+                  class="loc-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition ${
+                    appState.attractionFilter === loc
+                      ? 'bg-navy-900 text-white border-navy-900'
+                      : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300'
+                  }">
+                  ${loc === 'All' ? 'All Floors (9)' : loc}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- 9 Main Attractions Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${filteredAttractions.map((attr, idx) => `
+              <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-electric-600 text-[11px] font-bold">
+                      ${escapeHTML(attr.location)}
+                    </span>
+                    <span class="text-xs font-semibold text-slate-500">Cap: ${attr.capacity} pax</span>
+                  </div>
+                  <h3 class="text-lg font-bold text-navy-900 mt-3">${escapeHTML(attr.attractionName)}</h3>
+                  <p class="text-xs text-slate-600 mt-2 leading-relaxed">${escapeHTML(attr.description)}</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
+                  <span>MainAttraction #${idx + 1}</span>
+                  <button type="button" data-select-attraction="${MAIN_ATTRACTIONS.indexOf(attr)}"
+                    class="select-attraction-slot font-semibold text-electric-600 hover:underline">
+                    Allocate TimeSlot →
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Interactive 60-Minute TimeSlot Simulator & Events -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- TimeSlot Simulator -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-5">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-cyanpulse-500">TimeSlot Class Simulator (Max 60 mins · ≤ 16:30)</span>
+                <h2 class="text-2xl font-bold text-navy-900 mt-1">Group TimeSlot Capacity Manager</h2>
+                <p class="text-xs text-slate-600 mt-1">
+                  Tests <code class="bg-slate-100 px-1 rounded">TimeSlot(start_time, end_time, lab, attraction)</code>, <code class="bg-slate-100 px-1 rounded">assignGroup()</code>, and <code class="bg-slate-100 px-1 rounded">releaseGroup()</code>.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Venue Type</label>
+                  <select id="slot-target-type" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                    <option value="lab" ${sim.targetType === 'lab' ? 'selected' : ''}>Discovery Lab (Lab)</option>
+                    <option value="attraction" ${sim.targetType === 'attraction' ? 'selected' : ''}>Main Attraction (MainAttraction)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Select Venue</label>
+                  <select id="slot-target-index" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white">
+                    ${sim.targetType === 'lab'
+                      ? LABS.map((l, i) => `<option value="${i}" ${sim.targetIndex === i ? 'selected' : ''}>${escapeHTML(l.labName)} (Cap ${l.maxCapacity})</option>`).join('')
+                      : MAIN_ATTRACTIONS.map((a, i) => `<option value="${i}" ${sim.targetIndex === i ? 'selected' : ''}>${escapeHTML(a.attractionName)} (Cap ${a.capacity})</option>`).join('')
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Date</label>
+                  <input type="date" id="slot-day" value="${escapeHTML(sim.day)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Start Time</label>
+                  <input type="time" id="slot-start" value="${escapeHTML(sim.startHour)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Duration (mins, max 60)</label>
+                  <input type="number" id="slot-duration" value="${escapeHTML(sim.durationMins)}" min="15" max="120" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                </div>
+              </div>
+
+              <button type="button" id="btn-rebuild-slot" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800 transition">
+                Apply / Validate TimeSlot Window
+              </button>
+
+              ${slot ? `
+                <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-4">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <div class="text-xs font-bold text-navy-900">Active TimeSlot Capacity</div>
+                      <div class="text-[11px] text-slate-500">${formatISODate(slot.startTime)} · ${formatHM(slot.startTime)}–${formatHM(slot.endTime)}</div>
+                    </div>
+                    <div class="text-right">
+                      <span class="font-display font-extrabold text-lg text-electric-600">${slot.availableCapacity}</span>
+                      <span class="text-xs text-slate-500"> / ${slot.maxSlotCapacity} available</span>
+                    </div>
+                  </div>
+
+                  <!-- Assign Group Form -->
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <input type="text" id="slot-group-id" value="${escapeHTML(sim.groupId)}" placeholder="Group ID"
+                      class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+                    <input type="number" id="slot-group-pax" value="${escapeHTML(sim.pax)}" min="1" max="200"
+                      class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" />
+                    <button type="button" id="btn-assign-group"
+                      class="px-3 py-2 rounded-xl bg-electric-600 text-white text-xs font-semibold hover:bg-electric-700 transition">
+                      Assign Group
+                    </button>
+                  </div>
+
+                  <!-- Current Group Allocations -->
+                  <div class="space-y-1.5">
+                    <div class="text-[11px] font-semibold text-slate-600 uppercase">Assigned Groups:</div>
+                    ${Object.keys(slot.groupAllocations).length === 0
+                      ? '<div class="text-xs text-slate-400 italic">No groups assigned to this TimeSlot yet.</div>'
+                      : Object.keys(slot.groupAllocations).map(gid => `
+                        <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200 text-xs">
+                          <span class="font-medium text-navy-900">${escapeHTML(slot.groupSlotLabel(gid))}</span>
+                          <button type="button" data-release-group="${escapeHTML(gid)}"
+                            class="release-group-btn text-rose-600 hover:underline font-semibold">
+                            Release
+                          </button>
+                        </div>
+                      `).join('')
+                    }
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Scheduled Events (Event IDs 1, 2, 3) -->
+            <div class="lg:col-span-5 space-y-4">
+              <div class="bg-navy-900 text-white rounded-3xl p-6 shadow-lg space-y-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-cyanpulse-400">Event Class (Allowed IDs: 1, 2, 3)</span>
+                  <h2 class="text-xl font-bold mt-1">Daily Science Programmes</h2>
+                </div>
+                <div class="space-y-3">
+                  ${EVENTS.map(ev => `
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+                      <div class="flex items-center justify-between text-xs">
+                        <span class="font-bold text-cyanpulse-400">Event #${escapeHTML(ev.eventId)}</span>
+                        <span class="text-slate-300">${escapeHTML(ev.location)}</span>
+                      </div>
+                      <div class="font-bold text-sm text-white mt-1">${escapeHTML(ev.eventName)}</div>
+                      <p class="text-xs text-slate-300 mt-1 leading-relaxed">${escapeHTML(ev.description)}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 4: VISITOR PROFILE, OKU ACCESSIBILITY, MEMBERSHIP & FEEDBACK
+    // -------------------------------------------------------------------------
+    function renderProfileView() {
+      const u = appState.currentUser;
+      return `
+        <div class="space-y-8">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-electric-600">User · DisabilityProfile · Membership · Feedback</div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-1">
+              Visitor profile &amp; <span class="text-electric-600">accessibility pass.</span>
+            </h1>
+            <p class="text-sm text-slate-600 mt-1">
+              Demonstrates composition between <code class="bg-slate-200/70 px-1.5 py-0.5 rounded text-xs">User</code>, <code class="bg-slate-200/70 px-1.5 py-0.5 rounded text-xs">DisabilityProfile</code> (OKU support), <code class="bg-slate-200/70 px-1.5 py-0.5 rounded text-xs">Membership</code>, and <code class="bg-slate-200/70 px-1.5 py-0.5 rounded text-xs">Feedback</code>.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left: Active User Summary + Create New User -->
+            <div class="lg:col-span-5 space-y-6">
+              <div class="bg-navy-900 text-white rounded-3xl p-6 shadow-xl space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-cyanpulse-400">Active User Instance</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/10 text-xs font-mono">${escapeHTML(u.userId)}</span>
+                </div>
+                <div>
+                  <h2 class="text-2xl font-bold">${escapeHTML(u.name)}</h2>
+                  <div class="text-xs text-slate-300 mt-1">${escapeHTML(u.email)} · ${escapeHTML(u.phoneNum)}</div>
+                </div>
+
+                <!-- Membership Card -->
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold text-cyanpulse-400">SSCiEX Prototype Membership</span>
+                    ${u.membership
+                      ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${u.membership.isActive() ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${u.membership.isActive() ? 'ACTIVE' : 'EXPIRED'}</span>`
+                      : '<span class="text-[11px] text-slate-400">Not joined</span>'
+                    }
+                  </div>
+                  ${u.membership ? `
+                    <div class="text-xs text-slate-200">
+                      ID: <strong class="font-mono">${escapeHTML(u.membership.memberId)}</strong> · Expires: <strong>${formatISODate(u.membership.expiryDate)}</strong>
+                    </div>
+                    <button type="button" id="btn-renew-membership" class="mt-1 px-3 py-1.5 rounded-xl bg-cyanpulse-400 text-navy-950 text-xs font-bold hover:bg-cyanpulse-500 transition">
+                      Renew +365 Days
+                    </button>
+                  ` : `
+                    <button type="button" id="btn-join-membership" class="px-3 py-1.5 rounded-xl bg-electric-600 text-white text-xs font-semibold hover:bg-electric-500 transition">
+                      Join Membership
+                    </button>
+                  `}
+                </div>
+
+                <!-- Linked OKU Profile Summary -->
+                <div class="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-1">
+                  <div class="text-xs font-semibold text-cyanpulse-400">Linked OKU DisabilityProfile</div>
+                  ${u.disabilityProfile ? `
+                    <div class="text-xs text-white font-semibold">Card: ${escapeHTML(u.disabilityProfile.registrationNum)} (${escapeHTML(u.disabilityProfile.disabilityType)})</div>
+                    <div class="text-xs text-slate-300">Support: ${escapeHTML(u.disabilityProfile.supportNeeds)}</div>
+                  ` : `
+                    <div class="text-xs text-slate-400">No OKU profile linked yet.</div>
+                  `}
+                </div>
+              </div>
+
+              <!-- Register / Switch User Form -->
+              <form id="user-create-form" class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <h3 class="text-lg font-bold text-navy-900">Create / Switch Visitor User</h3>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+                  <input type="text" id="user-name" placeholder="e.g. Nurul Izzati" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Phone Number</label>
+                    <input type="text" id="user-phone" placeholder="013-8889999" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Email</label>
+                    <input type="email" id="user-email" placeholder="nurul@example.com" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                  </div>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800 transition">
+                  Instantiate New User
+                </button>
+              </form>
+            </div>
+
+            <!-- Right: Link OKU Profile + Submit Feedback -->
+            <div class="lg:col-span-7 space-y-6">
+              <!-- Link OKU DisabilityProfile -->
+              <form id="oku-form" class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-electric-600">Accessibility Support</span>
+                  <h3 class="text-xl font-bold text-navy-900 mt-0.5">Link OKU DisabilityProfile</h3>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">OKU Registration Number (min 4 chars)</label>
+                    <input type="text" id="oku-reg" value="${escapeHTML(u.disabilityProfile?.registrationNum || '')}" placeholder="e.g. OKU-SWK-8821"
+                      class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm uppercase" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Disability Type</label>
+                    <input type="text" id="oku-type" value="${escapeHTML(u.disabilityProfile?.disabilityType || '')}" placeholder="e.g. Visual / Mobility / Hearing"
+                      class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Support Needs</label>
+                  <input type="text" id="oku-needs" value="${escapeHTML(u.disabilityProfile?.supportNeeds || '')}" placeholder="e.g. Wheelchair ramp priority & tactile exhibit guide"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                </div>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-electric-600 text-white text-xs font-semibold hover:bg-electric-700 transition">
+                  Save &amp; Link OKU Profile
+                </button>
+              </form>
+
+              <!-- Submit Feedback -->
+              <form id="feedback-form" class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-cyanpulse-500">Visitor Experience</span>
+                  <h3 class="text-xl font-bold text-navy-900 mt-0.5">Submit Visit Feedback</h3>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Rating (1–5)</label>
+                    <select id="fb-rating" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                      <option value="5">5 ★ Excellent</option>
+                      <option value="4">4 ★ Good</option>
+                      <option value="3">3 ★ Average</option>
+                      <option value="2">2 ★ Fair</option>
+                      <option value="1">1 ★ Poor</option>
+                    </select>
+                  </div>
+                  <div class="sm:col-span-3">
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Comment</label>
+                    <input type="text" id="fb-comment" placeholder="Share your thoughts on the exhibits or queue flow..."
+                      class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+                  </div>
+                </div>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800 transition">
+                  Submit Feedback
+                </button>
+
+                <!-- Feedback History -->
+                <div class="pt-3 border-t border-slate-100 space-y-2">
+                  <div class="text-xs font-bold text-slate-700">Feedback History (${u.feedbackHistory.length})</div>
+                  ${u.feedbackHistory.map(fb => `
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs flex items-start justify-between gap-3">
+                      <div>
+                        <span class="font-bold text-amber-600">${'★'.repeat(fb.rating)}${'☆'.repeat(5 - fb.rating)}</span>
+                        <span class="font-mono text-[11px] text-slate-400 ml-2">${escapeHTML(fb.feedbackId)}</span>
+                        <p class="text-slate-700 mt-1">${escapeHTML(fb.comment)}</p>
+                      </div>
+                      <span class="text-[11px] text-slate-400 shrink-0">${escapeHTML(fb.submittedDate)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 5: STAFF DESK, QR VERIFICATION & AUDIT LOG (Repository)
+    // -------------------------------------------------------------------------
+    function renderStaffView() {
+      const res = appState.staffCheckResult;
+      const validityColors = {
+        VALID: 'bg-emerald-100 text-emerald-900 border-emerald-300',
+        ADMITTED: 'bg-sky-100 text-sky-900 border-sky-300',
+        ALREADY_USED: 'bg-rose-100 text-rose-900 border-rose-300',
+        PAYMENT_REQUIRED: 'bg-amber-100 text-amber-900 border-amber-300',
+        CANCELLED: 'bg-rose-100 text-rose-900 border-rose-300',
+        NOT_YET_VALID: 'bg-amber-100 text-amber-900 border-amber-300',
+        EXPIRED: 'bg-slate-200 text-slate-800 border-slate-300'
+      };
+
+      return `
+        <div class="space-y-8">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-electric-600">Staff Operations · Repository.staff_check() &amp; Audit Trail</div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-1">
+              Staff desk &amp; <span class="text-electric-600">QR check-in.</span>
+            </h1>
+            <p class="text-sm text-slate-600 mt-1">
+              Verify or redeem per-visitor QR secrets (rejecting duplicate redemptions), confirm counter payments, approve guided tours, and inspect the audit trail.
+            </p>
+          </div>
+
+          <!-- QR Scanner / Verification Panel -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-6 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="text-xl font-bold text-navy-900">QR Ticket Verification &amp; Redemption</h2>
+                <span class="px-2.5 py-1 rounded-full bg-navy-900 text-cyanpulse-400 text-[11px] font-semibold">Staff_Demo</span>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Ticket QR Secret Token</label>
+                <input type="text" id="staff-qr-input" value="${escapeHTML(appState.staffQrInput)}" placeholder="Paste QR-QS-... secret token"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-electric-600" />
+              </div>
+
+              <!-- Quick-pick chips from issued tickets -->
+              ${repo.tickets.length > 0 ? `
+                <div>
+                  <div class="text-[11px] font-semibold text-slate-500 mb-1.5">Quick-load issued ticket secret:</div>
+                  <div class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
+                    ${repo.tickets.slice(0, 8).map(t => `
+                      <button type="button" data-pick-secret="${escapeHTML(t.secret)}"
+                        class="pick-secret-chip px-2.5 py-1 rounded-lg border text-[11px] font-mono transition ${
+                          t.used_at
+                            ? 'bg-slate-100 text-slate-400 border-slate-200 line-through'
+                            : 'bg-indigo-50 text-electric-600 border-electric-600/20 hover:bg-indigo-100'
+                        }">
+                        #${t.serial} ${escapeHTML(t.secret.slice(0, 18))}…
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              ` : ''}
+
+              <label class="flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
+                <input type="checkbox" id="staff-ignore-window" ${appState.ignoreTimeWindow ? 'checked' : ''} />
+                <span>Simulate active arrival window (allow testing future-dated tickets immediately)</span>
+              </label>
+
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" id="btn-staff-verify"
+                  class="py-2.5 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition">
+                  Verify Only (Check Status)
+                </button>
+                <button type="button" id="btn-staff-redeem"
+                  class="py-2.5 px-4 rounded-xl bg-electric-600 hover:bg-electric-700 text-white text-xs font-semibold transition shadow-md">
+                  Verify &amp; Redeem Entry
+                </button>
+              </div>
+
+              ${res ? `
+                <div class="rounded-2xl border p-4 space-y-2 ${validityColors[res.validity] || 'bg-slate-50 border-slate-200'}">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold uppercase tracking-wider">Check Result</span>
+                    <span class="font-display font-extrabold text-base">${escapeHTML(res.validity)}</span>
+                  </div>
+                  <div class="text-xs space-y-1">
+                    <div><strong>Reference:</strong> ${escapeHTML(res.reference)} (Guest #${res.serial} of ${res.quantity})</div>
+                    <div><strong>Visitor:</strong> ${escapeHTML(res.visitor_name)} · ${escapeHTML(res.visitor_type)}</div>
+                    <div><strong>Slot:</strong> ${escapeHTML(res.visit_date)} (${escapeHTML(res.start_time)}–${escapeHTML(res.end_time)})</div>
+                    <div><strong>Payment Status:</strong> ${escapeHTML(res.payment_status)} ${res.used_at ? `· Redeemed at ${escapeHTML(res.used_at)}` : ''}</div>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Live Audit Log -->
+            <div class="lg:col-span-6 bg-navy-900 text-white rounded-3xl p-6 shadow-xl space-y-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-wider text-cyanpulse-400">Repository.audit()</span>
+                  <h2 class="text-xl font-bold mt-0.5">Live Security &amp; Operations Audit Log</h2>
+                </div>
+                <span class="text-xs text-slate-400">${repo.auditLog.length} events</span>
+              </div>
+              <div class="max-h-80 overflow-y-auto space-y-2 pr-1">
+                ${repo.auditLog.map(item => `
+                  <div class="bg-white/5 border border-white/10 rounded-xl p-3 text-xs flex items-start justify-between gap-3">
+                    <div>
+                      <span class="px-2 py-0.5 rounded bg-electric-600/40 text-cyanpulse-400 font-mono text-[10px] font-bold">${escapeHTML(item.action)}</span>
+                      <span class="text-slate-300 font-semibold ml-1.5">${escapeHTML(item.actor)}</span>
+                      ${item.reference ? `<span class="font-mono text-white ml-1.5">[${escapeHTML(item.reference)}]</span>` : ''}
+                      <div class="text-slate-300 mt-1">${escapeHTML(item.detail)}</div>
+                    </div>
+                    <span class="text-[11px] font-mono text-slate-400 shrink-0">${escapeHTML(item.ts)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- All Reservations Management Table -->
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <h2 class="text-xl font-bold text-navy-900">All Reservations (${repo.bookings.length})</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-slate-200 text-slate-500 uppercase text-[11px]">
+                    <th class="py-3 px-3">Reference</th>
+                    <th class="py-3 px-3">Visitor</th>
+                    <th class="py-3 px-3">Date &amp; Window</th>
+                    <th class="py-3 px-3">Pax</th>
+                    <th class="py-3 px-3">Status</th>
+                    <th class="py-3 px-3">Guide</th>
+                    <th class="py-3 px-3">Redeemed</th>
+                    <th class="py-3 px-3">Staff Actions</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${repo.bookings.map(b => {
+                    const bTickets = repo.tickets.filter(t => t.booking_id === b.id);
+                    const redeemedCount = bTickets.filter(t => t.used_at !== null).length;
+                    return `
+                      <tr class="hover:bg-slate-50/80">
+                        <td class="py-3 px-3 font-mono font-bold text-navy-900">${escapeHTML(b.reference)}</td>
+                        <td class="py-3 px-3 font-medium">${escapeHTML(b.visitor_name)}</td>
+                        <td class="py-3 px-3">${escapeHTML(b.visit_date)} · ${escapeHTML(b.start_time)}–${escapeHTML(b.end_time)}</td>
+                        <td class="py-3 px-3 font-bold">${b.quantity}</td>
+                        <td class="py-3 px-3">
+                          <span class="px-2 py-0.5 rounded-full font-bold text-[10px] ${
+                            PAID_STATUSES.includes(b.status)
+                              ? 'bg-emerald-100 text-emerald-800'
+                              : b.status === 'CANCELLED'
+                                ? 'bg-rose-100 text-rose-800'
+                                : 'bg-amber-100 text-amber-800'
+                          }">${escapeHTML(b.status)}</span>
+                        </td>
+                        <td class="py-3 px-3">${escapeHTML(b.guide_status)}</td>
+                        <td class="py-3 px-3 font-semibold">${redeemedCount} / ${b.quantity}</td>
+                        <td class="py-3 px-3">
+                          <div class="flex flex-wrap gap-1.5">
+                            ${b.status === 'COUNTER_PENDING' ? `
+                              <button type="button" data-counter-confirm="${escapeHTML(b.reference)}"
+                                class="counter-confirm-btn px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700">
+                                Confirm Counter
+                              </button>
+                            ` : ''}
+                            ${b.guide_status === 'REQUESTED' ? `
+                              <button type="button" data-guide-approve="${escapeHTML(b.reference)}"
+                                class="guide-approve-btn px-2.5 py-1 rounded-lg bg-electric-600 text-white font-semibold hover:bg-electric-700">
+                                Approve Guide
+                              </button>
+                              <button type="button" data-guide-decline="${escapeHTML(b.reference)}"
+                                class="guide-decline-btn px-2.5 py-1 rounded-lg bg-slate-200 text-slate-800 font-semibold hover:bg-slate-300">
+                                Decline
+                              </button>
+                            ` : ''}
+                            <button type="button" data-view-booking="${escapeHTML(b.reference)}"
+                              class="view-booking-btn px-2.5 py-1 rounded-lg bg-indigo-50 text-electric-600 font-semibold hover:bg-indigo-100">
+                              Open Pass
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // VIEW 6: OOP R1–R10 INTERACTIVE EVIDENCE LAB
+    // -------------------------------------------------------------------------
+    function renderOopLabView() {
+      const out = appState.oopOutput;
+      return `
+        <div class="space-y-8">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-electric-600">Interactive Viva &amp; Rubric Verification Suite</div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-navy-900 mt-1">
+              OOP <span class="text-electric-600">R1–R10 Live Evidence Lab.</span>
+            </h1>
+            <p class="text-sm text-slate-600 mt-1">
+              Execute and inspect live runtime demonstrations for Encapsulation (R3), Abstraction &amp; Multi-Level Inheritance (R4–R5), Polymorphism (R6), Class/Static Methods (R7), and Custom Exceptions (R8).
+            </p>
+          </div>
+
+          <!-- R1 & R2 Architecture Summary Banner -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <div class="text-xs font-bold text-electric-600 uppercase">R1 &amp; R2 · Classes, Constructors &amp; Shared State</div>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                16 domain classes (<code class="bg-slate-100 px-1 rounded">VisitPolicy</code>, <code class="bg-slate-100 px-1 rounded">User</code>, <code class="bg-slate-100 px-1 rounded">DisabilityProfile</code>, <code class="bg-slate-100 px-1 rounded">Membership</code>, <code class="bg-slate-100 px-1 rounded">Feedback</code>, <code class="bg-slate-100 px-1 rounded">Booking</code>, <code class="bg-slate-100 px-1 rounded">Lab</code>, <code class="bg-slate-100 px-1 rounded">MainAttraction</code>, <code class="bg-slate-100 px-1 rounded">Event</code>, <code class="bg-slate-100 px-1 rounded">TimeSlot</code>, <code class="bg-slate-100 px-1 rounded">Ticket</code>, <code class="bg-slate-100 px-1 rounded">Receipt</code>, <code class="bg-slate-100 px-1 rounded">Payment</code>, <code class="bg-slate-100 px-1 rounded">ElectronicPayment</code>, <code class="bg-slate-100 px-1 rounded">CashPayment</code>, <code class="bg-slate-100 px-1 rounded">CardPayment</code>, <code class="bg-slate-100 px-1 rounded">QRPayment</code>) with explicit constructors and shared class constants.
+              </p>
+            </div>
+            <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+              <div class="text-xs font-bold text-cyanpulse-500 uppercase">R9 &amp; R10 · Separation of Concerns</div>
+              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                All domain models and validation invariants live independently of DOM rendering and <code class="bg-slate-100 px-1 rounded">Repository</code> persistence, matching clean modular separation.
+              </p>
+            </div>
+          </div>
+
+          <!-- Three Interactive Test Panels -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+            <!-- Panel 1: R3 Encapsulation -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+              <div>
+                <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-electric-600 text-[11px] font-bold">R3 · Encapsulation</span>
+                <h2 class="text-lg font-bold text-navy-900 mt-2">Validated Property Setters</h2>
+                <p class="text-xs text-slate-600 mt-1">
+                  Tests private/protected backing fields (<code class="bg-slate-100 px-1 rounded">_quantity</code>, <code class="bg-slate-100 px-1 rounded">_unitPrice</code>, <code class="bg-slate-100 px-1 rounded">_maxCapacity</code>) rejecting invalid values via <code class="bg-slate-100 px-1 rounded">ValidationError</code>.
+                </p>
+              </div>
+              <button type="button" id="btn-run-r3" class="w-full py-2.5 px-4 rounded-xl bg-electric-600 text-white text-xs font-semibold hover:bg-electric-700 transition">
+                Run R3 Setter Tests
+              </button>
+              <div class="bg-navy-950 text-slate-200 rounded-2xl p-4 font-mono text-[11px] space-y-2 min-h-[180px]">
+                ${out.r3
+                  ? out.r3.map(line => `<div class="${line.ok ? 'text-emerald-400' : 'text-amber-300'}">${escapeHTML(line.text)}</div>`).join('')
+                  : '<div class="text-slate-500">Click "Run R3 Setter Tests" to execute property validation checks...</div>'
+                }
+              </div>
+            </div>
+
+            <!-- Panel 2: R4, R5 & R6 Abstraction, Multi-Level Inheritance & Polymorphism -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+              <div>
+                <span class="px-2.5 py-1 rounded-full bg-cyanpulse-400/20 text-navy-900 text-[11px] font-bold">R4 · R5 · R6</span>
+                <h2 class="text-lg font-bold text-navy-900 mt-2">Multi-Level Payment Polymorphism</h2>
+                <p class="text-xs text-slate-600 mt-1">
+                  Hierarchy depth 2: <code class="bg-slate-100 px-1 rounded">Payment (ABC)</code> → <code class="bg-slate-100 px-1 rounded">ElectronicPayment</code> → <code class="bg-slate-100 px-1 rounded">CardPayment</code> / <code class="bg-slate-100 px-1 rounded">QRPayment</code>, plus <code class="bg-slate-100 px-1 rounded">CashPayment</code>.
+                </p>
+              </div>
+              <button type="button" id="btn-run-r456" class="w-full py-2.5 px-4 rounded-xl bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800 transition">
+                Run processPayments([...]) Demo
+              </button>
+              <div class="bg-navy-950 text-slate-200 rounded-2xl p-4 font-mono text-[11px] space-y-2.5 min-h-[180px]">
+                ${out.r456
+                  ? out.r456.map(item => `
+                    <div class="border-b border-white/10 pb-2 last:border-none">
+                      <div class="text-cyanpulse-400 font-bold">[${escapeHTML(item.className)}]</div>
+                      <div class="text-white">${escapeHTML(item.summary)}</div>
+                      <div class="text-emerald-400">Receipt: ${escapeHTML(item.receiptId || 'None')}</div>
+                    </div>
+                  `).join('')
+                  : '<div class="text-slate-500">Click "Run processPayments([...]) Demo" to dispatch makePayment() across 3 concrete subclasses...</div>'
+                }
+              </div>
+            </div>
+
+            <!-- Panel 3: R7 & R8 Class/Static Methods & Custom Exceptions -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+              <div>
+                <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 text-[11px] font-bold">R7 · R8</span>
+                <h2 class="text-lg font-bold text-navy-900 mt-2">Static/Class Methods &amp; Exceptions</h2>
+                <p class="text-xs text-slate-600 mt-1">
+                  Runs <code class="bg-slate-100 px-1 rounded">VisitPolicy.availableStarts()</code>, <code class="bg-slate-100 px-1 rounded">VisitPolicy.validate()</code>, and catches <code class="bg-slate-100 px-1 rounded">ValidationError</code>, <code class="bg-slate-100 px-1 rounded">BookingError</code>, and <code class="bg-slate-100 px-1 rounded">AccessDenied</code>.
+                </p>
+              </div>
+              <button type="button" id="btn-run-r78" class="w-full py-2.5 px-4 rounded-xl bg-electric-600 text-white text-xs font-semibold hover:bg-electric-700 transition">
+                Run R7 &amp; R8 Exception Suite
+              </button>
+              <div class="bg-navy-950 text-slate-200 rounded-2xl p-4 font-mono text-[11px] space-y-2 min-h-[180px]">
+                ${out.r78
+                  ? out.r78.map(line => `<div class="${line.type === 'info' ? 'text-cyanpulse-400' : 'text-rose-300'}">${escapeHTML(line.text)}</div>`).join('')
+                  : '<div class="text-slate-500">Click "Run R7 &amp; R8 Exception Suite" to verify custom exception catching...</div>'
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. EVENT DELEGATION & INTERACTIONS
+    // =========================================================================
+    document.addEventListener('click', (e) => {
+      // Navigation buttons
+      const navBtn = e.target.closest('[data-nav]');
+      if (navBtn) {
+        appState.page = navBtn.dataset.nav;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      // Slot selection buttons on Book view
+      const slotBtn = e.target.closest('[data-slot]');
+      if (slotBtn) {
+        syncBookFormInputs();
+        appState.bookForm.start = slotBtn.dataset.slot;
+        render();
+        return;
+      }
+
+      // Demo payment button
+      const payBtn = e.target.closest('#btn-pay-demo');
+      if (payBtn) {
+        try {
+          appState.activeBooking = repo.payDemo(payBtn.dataset.ref, payBtn.dataset.key, true);
+          showToast(`Simulated online payment completed for ${payBtn.dataset.ref}. QR passes unlocked!`, 'success');
+          render();
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+        return;
+      }
+
+      // Cancel booking button
+      const cancelBtn = e.target.closest('#btn-cancel-booking');
+      if (cancelBtn) {
+        try {
+          repo.cancel(cancelBtn.dataset.ref, cancelBtn.dataset.key);
+          appState.activeBooking = repo.publicBooking(cancelBtn.dataset.ref, cancelBtn.dataset.key);
+          showToast(`Booking ${cancelBtn.dataset.ref} cancelled and capacity released.`, 'info');
+          render();
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+        return;
+      }
+
+      // Shortcut from ticket QR card to Staff Check-in
+      const verifyShortcut = e.target.closest('[data-verify-secret]');
+      if (verifyShortcut) {
+        appState.staffQrInput = verifyShortcut.dataset.verifySecret;
+        appState.staffCheckResult = null;
+        appState.page = 'staff';
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      // Attraction floor filter
+      const locBtn = e.target.closest('[data-loc-filter]');
+      if (locBtn) {
+        appState.attractionFilter = locBtn.dataset.locFilter;
+        render();
+        return;
+      }
+
+      // Select attraction for TimeSlot simulator
+      const selAttrBtn = e.target.closest('[data-select-attraction]');
+      if (selAttrBtn) {
+        try {
+          appState.slotSimulator.targetType = 'attraction';
+          appState.slotSimulator.targetIndex = Number(selAttrBtn.dataset.selectAttraction);
+          buildSimulatedTimeSlot();
+          showToast(`Loaded ${MAIN_ATTRACTIONS[appState.slotSimulator.targetIndex].attractionName} into TimeSlot simulator.`, 'info');
+          render();
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+        return;
+      }
+
+      // Rebuild TimeSlot button
+      if (e.target.closest('#btn-rebuild-slot')) {
+        try {
+          appState.slotSimulator.targetType = document.getElementById('slot-target-type').value;
+          appState.slotSimulator.targetIndex = Number(document.getElementById('slot-target-index').value);
+          appState.slotSimulator.day = document.getElementById('slot-day').value;
+          appState.slotSimulator.startHour = document.getElementById('slot-start').value;
+          appState.slotSimulator.durationMins = Number(document.getElementById('slot-duration').value);
+          buildSimulatedTimeSlot();
+          showToast('TimeSlot validated and updated.', 'success');
+          render();
+        } catch (err) {
+          showToast(`${err.name}: ${err.message}`, 'error');
+        }
+        return;
+      }
+
+      // Assign group to TimeSlot
+      if (e.target.closest('#btn-assign-group')) {
+        try {
+          const gid = document.getElementById('slot-group-id').value;
+          const pax = Number(document.getElementById('slot-group-pax').value);
+          appState.slotSimulator.groupId = gid;
+          appState.slotSimulator.pax = pax;
+          const ok = appState.slotSimulator.activeSlot.assignGroup(gid, pax);
+          if (!ok) {
+            showToast('Insufficient remaining capacity in this TimeSlot.', 'error');
+          } else {
+            showToast(`Assigned ${gid} (${pax} pax) to TimeSlot.`, 'success');
+          }
+          render();
+        } catch (err) {
+          showToast(`${err.name}: ${err.message}`, 'error');
+        }
+        return;
+      }
+
+      // Release group from TimeSlot
+      const relBtn = e.target.closest('[data-release-group]');
+      if (relBtn) {
+        try {
+          const released = appState.slotSimulator.activeSlot.releaseGroup(relBtn.dataset.releaseGroup);
+          showToast(`Released ${released} pax from ${relBtn.dataset.releaseGroup}.`, 'info');
+          render();
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+        return;
+      }
+
+      // Join / Renew Membership
+      if (e.target.closest('#btn-join-membership')) {
+        appState.currentUser.joinSsciexMembership();
+        showToast(`Membership ${appState.currentUser.membership.memberId} activated!`, 'success');
+        render();
+        return;
+      }
+      if (e.target.closest('#btn-renew-membership')) {
+        appState.currentUser.membership.renewSubscription(365);
+        showToast(`Membership renewed until ${formatISODate(appState.currentUser.membership.expiryDate)}.`, 'success');
+        render();
+        return;
+      }
+
+      // Staff QR quick-load secret chip
+      const secretChip = e.target.closest('[data-pick-secret]');
+      if (secretChip) {
+        appState.staffQrInput = secretChip.dataset.pickSecret;
+        render();
+        return;
+      }
+
+      // Staff Verify / Redeem buttons
+      if (e.target.closest('#btn-staff-verify') || e.target.closest('#btn-staff-redeem')) {
+        const redeem = Boolean(e.target.closest('#btn-staff-redeem'));
+        appState.staffQrInput = document.getElementById('staff-qr-input').value;
+        appState.ignoreTimeWindow = document.getElementById('staff-ignore-window').checked;
+        try {
+          appState.staffCheckResult = repo.staffCheck(appState.staffQrInput, redeem, appState.ignoreTimeWindow);
+          showToast(
+            `Ticket #${appState.staffCheckResult.serial}: ${appState.staffCheckResult.validity}`,
+            appState.staffCheckResult.validity === 'ADMITTED' || appState.staffCheckResult.validity === 'VALID' ? 'success' : 'error'
+          );
+        } catch (err) {
+          appState.staffCheckResult = null;
+          showToast(`${err.name}: ${err.message}`, 'error');
+        }
+        render();
+        return;
+      }
+
+      // Staff Counter Confirm
+      const counterBtn = e.target.closest('[data-counter-confirm]');
+      if (counterBtn) {
+        try {
+          const updated = repo.counterConfirm(counterBtn.dataset.counterConfirm);
+          if (appState.activeBooking?.reference === updated.reference) {
+            appState.activeBooking = repo.publicBooking(updated.reference, updated.access_key);
+          }
+          showToast(`Counter payment confirmed for ${updated.reference}.`, 'success');
+          render();
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+        return;
+      }
+
+      // Staff Guide Approve / Decline
+      const guideAppBtn = e.target.closest('[data-guide-approve]');
+      if (guideAppBtn) {
+        try {
+          const updated = repo.guideDecide(guideAppBtn.dataset.guideApprove, true);
+          if (appState.activeBooking?.reference === updated.reference) {
+            appState.activeBooking = repo.publicBooking(updated.reference, updated.access_key);
+          }
+          showToast(`Guided tour approved for ${updated.reference}.`, 'success');
+          render();
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+        return;
+      }
+
+      const guideDecBtn = e.target.closest('[data-guide-decline]');
+      if (guideDecBtn) {
+        try {
+          const updated = repo.guideDecide(guideDecBtn.dataset.guideDecline, false);
+          if (appState.activeBooking?.reference === updated.reference) {
+            appState.activeBooking = repo.publicBooking(updated.reference, updated.access_key);
+          }
+          showToast(`Guided tour declined for ${updated.reference}.`, 'info');
+          render();
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+        return;
+      }
+
+      // Open booking pass from staff table
+      const viewBookingBtn = e.target.closest('[data-view-booking]');
+      if (viewBookingBtn) {
+        const b = repo.bookings.find(x => x.reference === viewBookingBtn.dataset.viewBooking);
+        if (b) {
+          appState.activeBooking = repo.publicBooking(b.reference, b.access_key);
+          appState.page = 'book';
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
+      }
+    });
+
+    // Live input updates for booking form
+    function syncBookFormInputs() {
+      const nameEl = document.getElementById('book-name');
+      if (!nameEl) return;
+      appState.bookForm.name = nameEl.value;
+      appState.bookForm.email = document.getElementById('book-email')?.value || '';
+      appState.bookForm.date = document.getElementById('book-date')?.value || appState.bookForm.date;
+      appState.bookForm.visitor_type = document.getElementById('book-kind')?.value || 'adult';
+      appState.bookForm.quantity = Number(document.getElementById('book-qty')?.value || 1);
+      appState.bookForm.tour = document.getElementById('book-tour')?.value || 'self';
+      appState.bookForm.notes = document.getElementById('book-notes')?.value || '';
+      const payRadio = document.querySelector('input[name="pay_method"]:checked');
+      if (payRadio) appState.bookForm.pay_method = payRadio.value;
+    }
+
+    document.addEventListener('change', (e) => {
+      if (['book-date', 'book-kind', 'book-qty', 'book-tour'].includes(e.target.id) || e.target.name === 'pay_method') {
+        syncBookFormInputs();
+        render();
+      }
+      if (e.target.id === 'slot-target-type') {
+        appState.slotSimulator.targetType = e.target.value;
+        appState.slotSimulator.targetIndex = 0;
+        render();
+      }
+    });
+
+    // Form Submissions
+    document.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // 1. Booking Form Submit
+      if (e.target.id === 'booking-form') {
+        syncBookFormInputs();
+        try {
+          const created = repo.book(appState.bookForm);
+          appState.activeBooking = created;
+          showToast(`Reservation ${created.reference} created (${created.status})!`, 'success');
+          render();
+        } catch (err) {
+          showToast(`${err.name}: ${err.message}`, 'error');
+        }
+        return;
+      }
+
+      // 2. Create / Switch User Form
+      if (e.target.id === 'user-create-form') {
+        try {
+          const name = document.getElementById('user-name').value;
+          const phone = document.getElementById('user-phone').value;
+          const email = document.getElementById('user-email').value;
+          appState.currentUser = new User(name, phone, email);
+          showToast(`Created User ${appState.currentUser.userId} (${appState.currentUser.name}).`, 'success');
+          render();
+        } catch (err) {
+          showToast(`${err.name}: ${err.message}`, 'error');
+        }
+        return;
+      }
+
+      // 3. Link OKU Profile Form
+      if (e.target.id === 'oku-form') {
+        try {
+          const reg = document.getElementById('oku-reg').value;
+          const type = document.getElementById('oku-type').value;
+          const needs = document.getElementById('oku-needs').value;
+          appState.currentUser.linkOkuProfile(reg, type, needs);
+          showToast(`Linked OKU profile ${appState.currentUser.disabilityProfile.registrationNum}.`, 'success');
+          render();
+        } catch (err) {
+          showToast(`${err.name}: ${err.message}`, 'error');
+        }
+        return;
+      }
+
+      // 4. Submit Feedback Form
+      if (e.target.id === 'feedback-form') {
+        try {
+          const rating = Number(document.getElementById('fb-rating').value);
+          const comment = document.getElementById('fb-comment').value;
+          const fb = appState.currentUser.submitFeedback(rating, comment);
+          showToast(`Feedback ${fb.feedbackId} submitted!`, 'success');
+          render();
+        } catch (err) {
+          showToast(`${err.name}: ${err.message}`, 'error');
+        }
+        return;
+      }
+    });
+
+    // Initial Render
+    render();
+  </script>
+</body>
+</html>
